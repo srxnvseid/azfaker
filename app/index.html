@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>azfaker</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f7f7f4, #161817); --panel: light-dark(#fff, #1f2221); --text: light-dark(#1b1f1d, #eceeec); --soft: light-dark(#5a625e, #a3aca7); --line: light-dark(#d5d9d3, #393f3c); --main: light-dark(#0b6b57, #58c9ac); --on-main: light-dark(#fff, #10211c); --bad: light-dark(#a32020, #ff9b8f) }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 1240px; margin: auto; padding: 24px 20px 64px }
+header { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 24px }
+header button { flex: none }
+h1 { margin: 0; font-size: 1.7rem; line-height: 1.2 }
+h2 { margin: 0; font-size: 1.1rem }
+p { margin: 4px 0 0; color: var(--soft); max-width: 65ch }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start }
+input, select, button { font: inherit; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 8px 12px; min-width: 0 }
+button { cursor: pointer }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px }
+.main { background: var(--main); color: var(--on-main); border-color: var(--main); font-weight: 600; min-height: 50px }
+.link { border: 0; background: none; color: var(--main); padding: 8px; min-height: 44px; text-decoration: underline }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px }
+.top input { flex: 1 1 200px }
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 10px 0 14px; min-width: 0 }
+legend { float: left; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0; font-weight: 600 }
+.topics { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 6px }
+.topic { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--panel) }
+.topic:has(:checked) { border-color: var(--main); box-shadow: inset 0 0 0 1px var(--main) }
+.topic label { flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 4px 8px 12px; min-height: 44px; cursor: pointer; line-height: 1.25 }
+input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: var(--main); flex: none; margin: 0 }
+.topic button { border: 0; background: none; color: var(--soft); font-size: .85rem; padding: 8px 10px }
+form { position: sticky; top: 16px; display: grid; gap: 14px }
+.field { display: grid; gap: 4px; font-size: .9rem; font-weight: 600 }
+.field input, .field select, .field button { font-weight: 400 }
+.field small { font-weight: 400; color: var(--soft) }
+.check { display: flex; gap: 10px; align-items: center; min-height: 32px; font-size: .95rem }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.row { display: flex; gap: 8px } .row input { flex: 1 }
+#folders { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); max-height: 240px; overflow: auto; padding: 4px }
+#folders button { display: block; width: 100%; text-align: left; border: 0; background: none; border-radius: 6px; font-weight: 400; overflow-wrap: anywhere }
+#folders button:hover { background: var(--bg) }
+#result { font-size: .92rem; overflow-wrap: anywhere }
+#result ul { list-style: none; margin: 8px 0 0; padding: 0; max-height: 260px; overflow: auto }
+#result li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--line) }
+.bad { color: var(--bad); white-space: pre-line }
+progress { width: 100%; accent-color: var(--main) }
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); width: min(1100px, 94vw); max-height: 88vh; padding: 20px }
+dialog::backdrop { background: rgb(0 0 0 / .55) }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.scroll { overflow: auto; margin: 6px 0 18px; border: 1px solid var(--line); border-radius: 8px }
+table { border-collapse: collapse; font-size: .85rem; white-space: nowrap }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); max-width: 260px; overflow: hidden; text-overflow: ellipsis }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr) } form { position: static } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>azfaker</h1><p data-text="intro"></p></div>
+    <button type="button" id="language"></button>
+  </header>
+  <div class="layout">
+    <section>
+      <div class="top">
+        <h2 data-text="topics"></h2>
+        <input id="search" type="search" autocomplete="off">
+        <button type="button" class="link" id="all" data-text="all"></button>
+        <button type="button" class="link" id="none" data-text="none"></button>
+      </div>
+      <div id="sectors"></div>
+      <p id="nothing" data-text="nothing" hidden></p>
+    </section>
+    <form id="form">
+      <h2 data-text="settings"></h2>
+      <div class="field"><label for="out" data-text="folder"></label>
+        <div class="row"><input id="out" name="out" required spellcheck="false" autocomplete="off"><button type="button" id="browse" aria-expanded="false" data-text="browse"></button></div>
+        <small data-text="folderHelp"></small>
+      </div>
+      <div id="folders" hidden></div>
+      <div class="pair">
+        <label class="field"><span data-text="size"></span><input name="size" type="number" min="1" value="100" required></label>
+        <label class="field"><span data-text="format"></span><select name="format"></select></label>
+      </div>
+      <div class="pair">
+        <label class="field"><span data-text="city"></span><select name="city"></select></label>
+        <label class="field"><span data-text="seed"></span><input name="seed" autocomplete="off" placeholder="7"></label>
+      </div>
+      <p style="font-size:.85rem;margin:0" data-text="seedHelp"></p>
+      <label class="check" data-for="csv"><input type="checkbox" name="excel" checked><span data-text="excel"></span></label>
+      <label class="field" data-for="sql"><span data-text="dialect"></span><select name="dialect"><option value="postgres">PostgreSQL / Supabase</option><option value="mysql">MySQL</option><option value="sqlite">SQLite</option></select></label>
+      <label class="check" data-for="sql"><input type="checkbox" name="create" checked><span data-text="create"></span></label>
+      <label class="check"><input type="checkbox" name="force"><span data-text="force"></span></label>
+      <button class="main" id="go"></button>
+      <progress id="progress" hidden></progress>
+      <div id="result" role="status"></div>
+    </form>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-top"><h2 id="dialogTitle"></h2><button type="button" id="close" data-text="close"></button></div><div id="tables"></div></dialog>
+<script>
+const secret = '__SECRET__'
+const words = {
+  az: { intro: 'Mövzuları seçin, qovluğu göstərin, "Yarat" düyməsini basın. Məlumatlar saxtadır, yalnız test üçündür və kompüterinizdən kənara çıxmır.', topics: 'Mövzular', search: 'Mövzu axtar', all: 'Hamısını seç', none: 'Seçimi sil', nothing: 'Belə mövzu tapılmadı.', settings: 'Ayarlar', folder: 'Hansı qovluğa yazılsın?', folderHelp: 'Qovluq yoxdursa, yaradılacaq.', browse: 'Seç', up: 'Yuxarı qovluq', empty: 'İçində başqa qovluq yoxdur', size: 'Ölçü', format: 'Format', city: 'Şəhər', any: 'Hamısı', seed: 'Toxum', seedHelp: 'Ölçü əsas qeydlərin sayıdır, digər cədvəllər ona görə böyüyür. Eyni toxum həmişə eyni məlumatı verir.', excel: 'Excel-də düzgün açılsın', dialect: 'Verilənlər bazası', create: 'Cədvəlləri də yarat (CREATE TABLE)', force: 'Mövcud faylları əvəz et', go: (n) => n ? `Yarat: ${n} mövzu` : 'Mövzu seçin', working: (name) => `Yazılır: ${name}`, done: (rows, files) => `Hazırdır: ${rows} sətir, ${files} fayl`, exists: 'Bu qovluqda belə fayllar artıq var. "Mövcud faylları əvəz et" seçin və ya başqa qovluq göstərin.', offline: 'Proqram cavab vermir. Terminalda azfaker serve işlədiyini yoxlayın.', look: 'Bax', close: 'Bağla', rows: 'sətir', select: 'Seç', other: 'English' },
+  en: { intro: 'Choose topics, point to a folder and press "Generate". The data is fake, for testing only, and never leaves your computer.', topics: 'Topics', search: 'Search topics', all: 'Select all', none: 'Clear', nothing: 'No topic found.', settings: 'Settings', folder: 'Which folder?', folderHelp: 'The folder is created if it does not exist.', browse: 'Browse', up: 'Up one folder', empty: 'No folders inside', size: 'Size', format: 'Format', city: 'City', any: 'All', seed: 'Seed', seedHelp: 'Size is the number of main records, and the other tables grow with it. The same seed always gives the same data.', excel: 'Open correctly in Excel', dialect: 'Database', create: 'Create the tables too (CREATE TABLE)', force: 'Replace existing files', go: (n) => n ? `Generate: ${n} topic${n > 1 ? 's' : ''}` : 'Choose a topic', working: (name) => `Saving: ${name}`, done: (rows, files) => `Done: ${rows} rows, ${files} files`, exists: 'This folder already has these files. Turn on "Replace existing files" or choose another folder.', offline: 'The program does not answer. Check that azfaker serve is running in the terminal.', look: 'Look', close: 'Close', rows: 'rows', select: 'Select', other: 'Azərbaycanca' },
+}
+const $ = (id) => document.getElementById(id)
+const form = $('form')
+let language = 'az'
+let info
+const chosen = new Set()
+
+const node = (tag, props = {}, ...children) => { const element = Object.assign(document.createElement(tag), props); element.append(...children); return element }
+async function ask(action, body = {}) {
+  let response
+  try { response = await fetch(`/api/${action}`, { method: 'POST', headers: { 'x-azfaker': secret }, body: JSON.stringify(body) }) } catch { throw new Error(words[language].offline) }
+  const result = await response.json()
+  if (!response.ok) throw new Error(result.exists ? words[language].exists : result.error)
+  return result
+}
+const settings = () => { const f = form.elements; return { out: f.out.value, size: Number(f.size.value), format: f.format.value, city: f.city.value, seed: f.seed.value.trim(), excel: f.excel.checked, dialect: f.dialect.value, create: f.create.checked, force: f.force.checked } }
+
+function update() {
+  for (const box of document.querySelectorAll('[data-topic]')) box.checked = chosen.has(box.dataset.topic)
+  $('go').textContent = words[language].go(chosen.size)
+  $('go').disabled = !chosen.size
+  for (const element of document.querySelectorAll('[data-for]')) element.hidden = element.dataset.for !== form.elements.format.value
+}
+function filter() {
+  const text = $('search').value.trim().toLocaleLowerCase(language)
+  let found = 0
+  for (const sector of document.querySelectorAll('fieldset')) {
+    let own = 0
+    for (const card of sector.querySelectorAll('.topic')) { card.hidden = !card.dataset.words.includes(text); own += !card.hidden }
+    sector.hidden = !own
+    found += own
+  }
+  $('nothing').hidden = found > 0
+}
+function draw() {
+  const text = words[language]
+  document.documentElement.lang = language
+  for (const element of document.querySelectorAll('[data-text]')) element.textContent = text[element.dataset.text]
+  $('language').textContent = text.other
+  $('language').lang = language === 'az' ? 'en' : 'az'
+  $('search').placeholder = text.search
+  $('search').ariaLabel = text.search
+  $('sectors').replaceChildren(...Object.entries(info.sectors).map(([key, sector]) => {
+    const own = info.topics.filter((topic) => topic.sector === key)
+    const toggle = node('button', { type: 'button', className: 'link', textContent: text.select, ariaLabel: `${text.select}: ${sector[language]}`, onclick() { const every = own.every(({ name }) => chosen.has(name)); for (const { name } of own) every ? chosen.delete(name) : chosen.add(name); update() } })
+    return node('fieldset', {}, node('legend', {}, sector[language], toggle), node('div', { className: 'topics' }, ...own.map((topic) => {
+      const box = node('input', { type: 'checkbox', onchange() { box.checked ? chosen.add(topic.name) : chosen.delete(topic.name); update() } })
+      box.dataset.topic = topic.name
+      const card = node('div', { className: 'topic' }, node('label', {}, box, topic[language]), node('button', { type: 'button', textContent: text.look, ariaLabel: `${text.look}: ${topic[language]}`, onclick: () => look(topic) }))
+      card.dataset.words = `${topic.name} ${topic.az} ${topic.en} ${sector.az} ${sector.en}`.toLocaleLowerCase(language)
+      return card
+    })))
+  }))
+  const city = form.elements.city.value
+  form.elements.city.replaceChildren(new Option(text.any, ''), ...info.cities.map((name) => new Option(name, name)))
+  form.elements.city.value = city
+  update()
+  filter()
+}
+async function look(topic) {
+  try {
+    const { tables } = await ask('preview', { topic: topic.name, city: form.elements.city.value, seed: form.elements.seed.value.trim() })
+    $('dialogTitle').textContent = topic[language]
+    $('tables').replaceChildren(...Object.entries(tables).flatMap(([name, records]) => {
+      const columns = [...new Set(records.flatMap((record) => Object.keys(record)))]
+      const show = (value) => value === null || value === undefined ? '–' : typeof value === 'object' ? (Array.isArray(value) ? value.join(', ') : value.full ?? JSON.stringify(value)) : String(value)
+      return [node('strong', { textContent: name }), node('div', { className: 'scroll', tabIndex: 0 }, node('table', {}, node('thead', {}, node('tr', {}, ...columns.map((column) => node('th', { scope: 'col', textContent: column })))), node('tbody', {}, ...records.map((record) => node('tr', {}, ...columns.map((column) => node('td', { textContent: show(record[column]), title: show(record[column]) })))))))]
+    }))
+    $('dialog').showModal()
+  } catch (error) { fail(error) }
+}
+function fail(error) { $('result').replaceChildren(node('div', { className: 'bad', textContent: error.message })) }
+
+async function openFolder(path) {
+  try {
+    const { path: here, parent, folders } = await ask('folders', { path })
+    form.elements.out.value = here
+    const item = (label, target) => node('button', { type: 'button', textContent: label, onclick: () => openFolder(target) })
+    $('folders').replaceChildren(...(parent ? [item(`↑ ${words[language].up}`, parent)] : []), ...folders.map((folder) => item(folder.name, folder.path)))
+    if (!folders.length) $('folders').append(node('p', { textContent: words[language].empty, style: 'padding:8px 12px' }))
+  } catch (error) { if (path !== info.start) return openFolder(info.start); fail(error) }
+}
+$('browse').onclick = () => { const open = $('folders').hidden; $('folders').hidden = !open; $('browse').ariaExpanded = String(open); if (open) openFolder(form.elements.out.value || info.start) }
+
+form.onsubmit = async (event) => {
+  event.preventDefault()
+  const text = words[language]
+  const list = info.topics.filter(({ name }) => chosen.has(name))
+  const options = settings()
+  const lines = node('ul')
+  const title = node('strong')
+  let rows = 0
+  let files = 0
+  let last = ''
+  $('result').replaceChildren(title, lines)
+  $('go').disabled = true
+  Object.assign($('progress'), { hidden: false, max: list.length, value: 0 })
+  try {
+    for (const topic of list) {
+      title.textContent = text.working(topic[language])
+      const saved = (await ask('save', { ...options, topic: topic.name })).files
+      const own = saved.reduce((sum, file) => sum + file.rows, 0)
+      rows += own
+      files += saved.length
+      last = saved[0].path
+      lines.append(node('li', {}, node('span', { textContent: topic[language] }), node('span', { textContent: `${own.toLocaleString(language)} ${text.rows}` })))
+      $('progress').value++
+    }
+    title.textContent = text.done(rows.toLocaleString(language), files)
+    title.after(node('div', { textContent: options.format === 'sql' ? last.replace(/[\\/][^\\/]+$/, '') : last.replace(/([\\/][^\\/]+){2}$/, '') }))
+  } catch (error) {
+    title.remove()
+    $('result').prepend(node('div', { className: 'bad', textContent: error.message }))
+  }
+  $('progress').hidden = true
+  update()
+}
+form.elements.format.onchange = update
+$('search').oninput = filter
+$('all').onclick = () => { for (const { name } of info.topics) chosen.add(name); update() }
+$('none').onclick = () => { chosen.clear(); update() }
+$('close').onclick = () => $('dialog').close()
+$('language').onclick = () => { language = language === 'az' ? 'en' : 'az'; $('folders').hidden = true; $('browse').ariaExpanded = 'false'; draw() }
+ask('info').then((result) => {
+  info = result
+  form.elements.out.value = info.folder
+  form.elements.size.max = info.maxSize
+  form.elements.format.append(...['csv', 'json', 'jsonl', 'sql'].map((format) => new Option({ csv: 'CSV (Excel)', json: 'JSON', jsonl: 'JSON Lines', sql: 'SQL' }[format], format)))
+  draw()
+}).catch(fail)
+</script>
+</body>
+</html>

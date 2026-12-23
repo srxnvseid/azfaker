@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>azfaker</title>
+<meta name="description" content="Test üçün saxta Azərbaycan məlumatları">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f7f7f4, #161817); --panel: light-dark(#fff, #1f2221); --text: light-dark(#1b1f1d, #eceeec); --soft: light-dark(#5a625e, #a3aca7); --line: light-dark(#d5d9d3, #393f3c); --main: light-dark(#0b6b57, #58c9ac); --on-main: light-dark(#fff, #10211c) }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 1180px; margin: auto; padding: 24px 20px 48px }
+header { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 20px }
+h1 { margin: 0; font-size: 1.7rem; line-height: 1.2 }
+p { margin: 4px 0 0; color: var(--soft); max-width: 62ch }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 20px; align-items: start }
+form { display: grid; gap: 14px }
+label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600 }
+input, select, button { font: inherit; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 8px 12px; width: 100% }
+button { cursor: pointer; width: auto }
+.main { background: var(--main); color: var(--on-main); border-color: var(--main); font-weight: 600 }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px }
+#status { color: var(--soft); font-size: .9rem; margin-left: auto }
+pre { margin: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: auto; height: min(70vh, 640px); font: 13px/1.55 ui-monospace, Consolas, monospace; tab-size: 2 }
+[hidden] { display: none }
+@media (max-width: 760px) { .layout { grid-template-columns: minmax(0, 1fr) } pre { height: 60vh } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>azfaker</h1><p data-text="intro"></p></div>
+    <button type="button" id="language" lang="en">English</button>
+  </header>
+  <div class="layout">
+    <form id="form">
+      <label><span data-text="what"></span><select name="what"></select></label>
+      <label><span data-text="count"></span><input name="count" type="number" min="1" max="1000" value="5" required></label>
+      <label id="city"><span data-text="city"></span><select name="city"></select></label>
+      <label><span data-text="format"></span><select name="format"><option value="json">JSON</option><option value="csv">CSV</option><option value="sql">SQL</option></select></label>
+      <label><span data-text="seed"></span><input name="seed" autocomplete="off" placeholder="7"></label>
+      <button class="main" data-text="go"></button>
+    </form>
+    <section>
+      <div class="bar"><button type="button" id="copy" data-text="copy"></button><button type="button" id="save" data-text="save"></button><span id="status" role="status"></span></div>
+      <pre id="output" tabindex="0"></pre>
+    </section>
+  </div>
+</main>
+<script type="module">
+import { createFaker, data, toCSV, toSQL } from '../src/index.js'
+
+const words = {
+  az: { intro: 'Test üçün saxta Azərbaycan məlumatları. Hər şey brauzerinizdə yaranır, heç yerə göndərilmir. FİN, seriya və kart nömrəsi yoxdur.', what: 'Nə lazımdır?', count: 'Say', city: 'Şəhər', any: 'İstənilən', format: 'Format', seed: 'Toxum: eyni söz eyni nəticəni verir', go: 'Yarat', copy: 'Kopyala', save: 'Yüklə', copied: 'Kopyalandı', failed: 'Kopyalanmadı. Mətni seçib özünüz kopyalayın', types: 'Tək növ', scenes: 'Bağlı cədvəllər', other: 'English' },
+  en: { intro: 'Fake Azerbaijani data for testing. Everything is made in your browser and nothing is sent anywhere. No FIN, serial or card numbers.', what: 'What do you need?', count: 'How many', city: 'City', any: 'Any', format: 'Format', seed: 'Seed: the same word gives the same result', go: 'Generate', copy: 'Copy', save: 'Download', copied: 'Copied', failed: 'Could not copy. Select the text and copy it yourself', types: 'One type', scenes: 'Linked tables', other: 'Azərbaycanca' },
+}
+const form = document.getElementById('form')
+const output = document.getElementById('output')
+const status = document.getElementById('status')
+const { types, topics } = createFaker()
+const withCity = new Set(['person', 'family', 'student', 'address', 'city', 'landline', 'company', 'job', 'order', 'service', 'vehicle', 'property', 'event', 'appointment', 'weather'])
+let language = 'az'
+let file = ''
+
+function translate() {
+  const text = words[language]
+  document.documentElement.lang = language
+  for (const element of document.querySelectorAll('[data-text]')) element.textContent = text[element.dataset.text]
+  const button = document.getElementById('language')
+  button.textContent = text.other
+  button.lang = language === 'az' ? 'en' : 'az'
+  const { what, city } = form.elements
+  const chosen = [what.value || 'person', city.value]
+  const group = (label, options) => {
+    const element = document.createElement('optgroup')
+    element.label = label
+    element.append(...options.map(([title, value]) => new Option(title, value)))
+    return element
+  }
+  what.replaceChildren(group(text.types, types.map((name) => [name, name])), group(text.scenes, topics.map((topic) => [topic[language], `scene:${topic.name}`])))
+  city.replaceChildren(new Option(text.any, ''), ...data.cities.map(({ name }) => new Option(name, name)))
+  what.value = chosen[0]
+  city.value = chosen[1]
+}
+
+function generate() {
+  if (!form.reportValidity()) return
+  const { what, count, city, format, seed } = Object.fromEntries(new FormData(form))
+  const isScene = what.startsWith('scene:')
+  const name = what.replace('scene:', '')
+  const cityWorks = isScene || withCity.has(name)
+  document.getElementById('city').hidden = !cityWorks
+  const place = city && cityWorks ? { city } : {}
+  const az = createFaker({ seed: seed || undefined })
+  const result = isScene ? az.scene(name, { size: Number(count), ...place }) : az.many(name, Number(count), place)
+  const text = format === 'json' ? JSON.stringify(result, null, 2)
+    : format === 'sql' ? toSQL(result, { table: name, create: true })
+    : isScene ? Object.entries(result).map(([table, records]) => `# ${table}\n${toCSV(records)}`).join('\n') : toCSV(result)
+  output.textContent = text
+  output.scrollTop = 0
+  status.textContent = ''
+  file = `${name}.${format}`
+}
+
+document.getElementById('language').onclick = () => { language = language === 'az' ? 'en' : 'az'; translate(); status.textContent = '' }
+form.onsubmit = (event) => { event.preventDefault(); generate() }
+form.onchange = generate
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(output.textContent); status.textContent = words[language].copied } catch { status.textContent = words[language].failed }
+}
+document.getElementById('save').onclick = () => {
+  const link = document.createElement('a')
+  // The mark at the start lets Excel read Azerbaijani letters in a CSV file.
+  link.href = URL.createObjectURL(new Blob([file.endsWith('.csv') ? '\ufeff' : '', output.textContent], { type: 'text/plain' }))
+  link.download = file
+  link.click()
+  URL.revokeObjectURL(link.href)
+}
+translate()
+generate()
+</script>
+</body>
+</html>

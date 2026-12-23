@@ -1,0 +1,19 @@
+{
+  "name": "azfaker",
+  "version": "0.1.0",
+  "description": "Realistic fake Azerbaijani data for testing: 50 topics of linked tables, from shops to hospitals, as JSON, CSV or SQL. No dependencies.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "bin": { "azfaker": "bin/azfaker.js" },
+  "files": ["src", "bin", "app", "docs", "README.az.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=18.3" },
+  "scripts": { "start": "node bin/azfaker.js serve", "test": "node --test" },
+  "keywords": ["azerbaijan", "azerbaijani", "azerbaycan", "faker", "fake-data", "test-data", "mock", "seed", "fixtures"],
+  "license": "MIT",
+  "author": "srxnvseid",
+  "repository": { "type": "git", "url": "git+https://github.com/srxnvseid/azfaker.git" },
+  "bugs": "https://github.com/srxnvseid/azfaker/issues"
+}
