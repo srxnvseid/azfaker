@@ -2,7 +2,7 @@
 
 Realistic fake Azerbaijani data for testing apps. Choose from 50 topics, such as a shop, a hospital, a school or a football league, and get linked tables as JSON, CSV or SQL files in the folder you want.
 
-[Azərbaycanca](README.az.md) · [Full walkthrough](docs/guide.md)
+English · [Azərbaycanca](README.az.md) · [Русский](README.ru.md) · [Full walkthrough](docs/guide.md)
 
 ![The azfaker page: topics on the left, folder and format on the right](docs/page.jpg)
 

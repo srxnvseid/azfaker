@@ -7,7 +7,7 @@
   "types": "./src/index.d.ts",
   "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
   "bin": { "azfaker": "bin/azfaker.js" },
-  "files": ["src", "bin", "app", "docs", "README.az.md"],
+  "files": ["src", "bin", "app", "docs", "README.az.md", "README.ru.md"],
   "sideEffects": false,
   "engines": { "node": ">=18.3" },
   "scripts": { "start": "node bin/azfaker.js serve", "test": "node --test" },

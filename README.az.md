@@ -2,7 +2,7 @@
 
 Tətbiqləri yoxlamaq üçün həqiqətə oxşar saxta Azərbaycan məlumatları. Mağaza, xəstəxana, məktəb və ya futbol liqası kimi 50 mövzudan seçin, bir-birinə bağlı cədvəlləri JSON, CSV və ya SQL faylı kimi istədiyiniz qovluğa yazın.
 
-[English](README.md) · [Ətraflı bələdçi](docs/guide.az.md)
+[English](README.md) · Azərbaycanca · [Русский](README.ru.md) · [Ətraflı bələdçi](docs/guide.az.md)
 
 ![azfaker səhifəsi: solda mövzular, sağda qovluq və format](docs/page.az.jpg)
 
