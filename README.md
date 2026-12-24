@@ -2,53 +2,53 @@
 
 # azfaker
 
-Realistic fake Azerbaijani data for testing apps. Choose from 50 topics, such as a shop, a hospital, a school or a football league, and get linked tables as JSON, CSV or SQL files in the folder you want.
+Tətbiqləri yoxlamaq üçün həqiqətə oxşar saxta Azərbaycan məlumatları. Mağaza, xəstəxana, məktəb və ya futbol liqası kimi 50 mövzudan seçin, bir-birinə bağlı cədvəlləri JSON, CSV və ya SQL faylı kimi istədiyiniz qovluğa yazın.
 
-English · [Azərbaycanca](README.az.md) · [Русский](README.ru.md) · [Full walkthrough](docs/guide.md)
+Azərbaycanca · [English](README.en.md) · [Русский](README.ru.md) · [Ətraflı bələdçi](docs/guide.md)
 
-![The azfaker page: topics on the left, folder and format on the right](docs/page.jpg)
+![azfaker səhifəsi: solda mövzular, sağda qovluq və format](docs/page.az.jpg)
 
-## What is it for?
+## Nəyə lazımdır?
 
-When you build an app, you need data to test it with: customers, orders, addresses, messages. Three rows of "Test User" do not show the problems that real data will. Copying real customers is not safe.
+Tətbiq hazırlayanda onu yoxlamaq üçün məlumat lazımdır: müştərilər, sifarişlər, ünvanlar, mesajlar. Üç dənə "Test User" real məlumatın çıxaracağı problemləri göstərmir. Real müştəriləri köçürmək isə təhlükəlidir.
 
-azfaker makes that data for you. The names, cities, streets, prices and texts are Azerbaijani, and the details agree with each other. It runs on your own computer, needs no account and sends nothing anywhere.
+azfaker bu məlumatı sizin üçün yaradır. Adlar, şəhərlər, küçələr, qiymətlər və mətnlər Azərbaycana uyğundur və bir-biri ilə uzlaşır. Öz kompüterinizdə işləyir, qeydiyyat istəmir və heç yerə heç nə göndərmir.
 
-Use it to:
+Belə hallarda işinizə yarayar:
 
-- fill a test database before you have real users
-- test sign-up and login with ready accounts
-- see how a page looks with 10,000 rows
-- show a demo without showing real people
-- check that search, forms and exports handle `ə`, `ş`, `İ/ı` and Cyrillic
-- practise SQL, Excel or data analysis on data that makes sense
+- real istifadəçilər gələnə qədər test bazasını doldurmaq
+- hazır hesablarla qeydiyyatı və girişi yoxlamaq
+- səhifənin 10 000 sətirlə necə göründüyünü yoxlamaq
+- real insanları göstərmədən nümayiş keçirmək
+- axtarışın, formaların və ixracın `ə`, `ş`, `İ/ı` və kiril hərfləri ilə işlədiyini yoxlamaq
+- SQL, Excel və ya data analitikasını mənalı məlumatla öyrənmək
 
-## Start in one minute
+## Bir dəqiqəyə başlayın
 
-You need [Node.js](https://nodejs.org) 18.3 or newer and [Git](https://git-scm.com). Then choose one of three ways.
+[Node.js](https://nodejs.org) 18.3 və ya daha yeni versiya və [Git](https://git-scm.com) lazımdır. Sonra üç yoldan birini seçin.
 
-### 1. The page (no code)
+### 1. Səhifə (kod yazmadan)
 
 ```sh
 npx github:srxnvseid/azfaker serve
 ```
 
-Open http://localhost:4321 and:
+http://localhost:4321 ünvanını açın və:
 
-1. Tick the topics you want. **Look** shows the first rows of a topic.
-2. Choose the folder. It is created if it does not exist.
-3. Choose the size and the format.
-4. Press **Generate**.
+1. İstədiyiniz mövzuları işarələyin. **Bax** düyməsi mövzunun ilk sətirlərini göstərir.
+2. Qovluğu seçin. Yoxdursa, yaradılacaq.
+3. Ölçünü və formatı seçin.
+4. **Yarat** düyməsini basın.
 
-The page is in Azerbaijani and English; the button at the top right switches. In Azerbaijani, **Look** also translates the table and column names. The files keep the English names, so they work in code. It works only on your own computer: other computers and other websites cannot use it.
+Səhifə Azərbaycan və ingilis dillərindədir, sağ yuxarıdakı düymə dili dəyişir. **Bax** pəncərəsində cədvəl və sütun adları da Azərbaycan dilindədir. Fayllarda isə adlar ingiliscə qalır ki, kodda rahat işləsin. Yalnız öz kompüterinizdə işləyir: başqa kompüterlər və saytlar ondan istifadə edə bilməz.
 
-### 2. Commands
+### 2. Əmrlər
 
 ```sh
 npx github:srxnvseid/azfaker make shop,hospital --size 500 --format csv --excel --out test-data
 ```
 
-You get one folder for each topic and one file for each table:
+Hər mövzu üçün bir qovluq, hər cədvəl üçün bir fayl alırsınız:
 
 ```
 test-data/
@@ -67,7 +67,7 @@ test-data/
     ...
 ```
 
-### 3. Code
+### 3. Kod
 
 ```sh
 npm install --save-dev github:srxnvseid/azfaker
@@ -84,235 +84,235 @@ person.phone          // '+994 50 000 32 60'
 person.address.full   // 'Bakı şəhəri, Nizami rayonu, Xaqani küçəsi 101B, mənzil 58, AZ1000'
 
 const shop = az.scene('shop', { size: 50 })
-shop.orders[0].customerId   // leads to a record in shop.customers
+shop.orders[0].customerId   // shop.customers cədvəlindəki qeydə aparır
 ```
 
-After installing it in a project, the commands get shorter: `npx azfaker serve`.
+Layihəyə quraşdırandan sonra əmrlər qısalır: `npx azfaker serve`.
 
-## The 50 topics
+## 50 mövzu
 
-Each topic is a set of tables linked by id. Every topic also has `accounts`, `signIns` and `loginTests`, explained in [Test logins](#test-logins). The sector name works in commands too: `make health` saves all five health topics.
+Hər mövzu id ilə bağlanmış cədvəllərdir. Hər birində `accounts`, `signIns` və `loginTests` cədvəlləri də var, onlar [Test hesabları](#test-hesabları) bölməsində izah olunur. Əmrlərdə sahənin adını da yazmaq olar: `make health` səhiyyənin beş mövzusunu birdən yazır.
 
-**Trade** (`trade`)
+**Ticarət** (`trade`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `marketplace` | Service listings | `users` `listings` `reviews` `messages` `favourites` `reports` |
-| `shop` | Online shop | `customers` `products` `orders` `orderItems` `reviews` `cartItems` `favourites` `payments` `coupons` |
-| `carmarket` | Car market | `sellers` `cars` `offers` `favourites` `dailyViews` `inspections` |
-| `realestate` | Real estate | `agents` `clients` `properties` `viewings` `offers` `favourites` |
-| `warehouse` | Warehouse | `warehouses` `suppliers` `items` `movements` `purchaseOrders` `stockCounts` |
+| `marketplace` | Xidmət elanları | `users` `listings` `reviews` `messages` `favourites` `reports` |
+| `shop` | Onlayn mağaza | `customers` `products` `orders` `orderItems` `reviews` `cartItems` `favourites` `payments` `coupons` |
+| `carmarket` | Avtomobil bazarı | `sellers` `cars` `offers` `favourites` `dailyViews` `inspections` |
+| `realestate` | Daşınmaz əmlak | `agents` `clients` `properties` `viewings` `offers` `favourites` |
+| `warehouse` | Anbar | `warehouses` `suppliers` `items` `movements` `purchaseOrders` `stockCounts` |
 
-**Health** (`health`)
+**Səhiyyə və sağlamlıq** (`health`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `clinic` | Clinic | `patients` `doctors` `appointments` `prescriptions` `workingHours` `bills` |
-| `hospital` | Hospital | `departments` `doctors` `patients` `admissions` `labResults` `prescriptions` `bills` |
-| `pharmacy` | Pharmacy | `branches` `medicines` `stock` `sales` `suppliers` `deliveries` `shifts` |
-| `veterinary` | Veterinary clinic | `owners` `pets` `visits` `vaccinations` `reminders` |
-| `fitness` | Gym | `trainers` `members` `classes` `bookings` `payments` `measurements` |
+| `clinic` | Klinika | `patients` `doctors` `appointments` `prescriptions` `workingHours` `bills` |
+| `hospital` | Xəstəxana | `departments` `doctors` `patients` `admissions` `labResults` `prescriptions` `bills` |
+| `pharmacy` | Aptek | `branches` `medicines` `stock` `sales` `suppliers` `deliveries` `shifts` |
+| `veterinary` | Baytarlıq klinikası | `owners` `pets` `visits` `vaccinations` `reminders` |
+| `fitness` | İdman zalı | `trainers` `members` `classes` `bookings` `payments` `measurements` |
 
-**Education** (`learning`)
+**Təhsil** (`learning`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `university` | University | `students` `courses` `grades` `timetable` `attendance` `assignments` |
-| `school` | School | `teachers` `classes` `pupils` `marks` `absences` `timetable` `homework` `schoolEvents` |
-| `elearning` | Online courses | `teachers` `courses` `learners` `enrolments` `reviews` `lessons` `payments` `certificates` |
-| `library` | Library | `books` `readers` `loans` `reservations` `bookReviews` |
+| `university` | Universitet | `students` `courses` `grades` `timetable` `attendance` `assignments` |
+| `school` | Orta məktəb | `teachers` `classes` `pupils` `marks` `absences` `timetable` `homework` `schoolEvents` |
+| `elearning` | Onlayn kurslar | `teachers` `courses` `learners` `enrolments` `reviews` `lessons` `payments` `certificates` |
+| `library` | Kitabxana | `books` `readers` `loans` `reservations` `bookReviews` |
 
-**Finance and office** (`money`)
+**Maliyyə və ofis** (`money`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `finance` | Personal finance | `customers` `transactions` `budgets` `savingsGoals` |
-| `loans` | Loans | `clients` `loans` `payments` `loanApplications` `reminders` |
-| `insurance` | Insurance | `clients` `policies` `claims` `payments` `claimDocuments` |
-| `invoices` | Invoices | `companies` `invoices` `invoiceItems` `payments` `reminders` |
-| `hr` | Human resources | `departments` `employees` `leaves` `payslips` `attendance` `trainings` `openPositions` |
-| `jobs` | Job board | `companies` `vacancies` `candidates` `applications` `interviews` `savedVacancies` |
+| `finance` | Şəxsi maliyyə | `customers` `transactions` `budgets` `savingsGoals` |
+| `loans` | Kreditlər | `clients` `loans` `payments` `loanApplications` `reminders` |
+| `insurance` | Sığorta | `clients` `policies` `claims` `payments` `claimDocuments` |
+| `invoices` | Hesab-fakturalar | `companies` `invoices` `invoiceItems` `payments` `reminders` |
+| `hr` | Kadrlar şöbəsi | `departments` `employees` `leaves` `payslips` `attendance` `trainings` `openPositions` |
+| `jobs` | Vakansiyalar | `companies` `vacancies` `candidates` `applications` `interviews` `savedVacancies` |
 
-**Transport and delivery** (`transport`)
+**Nəqliyyat və çatdırılma** (`transport`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `taxi` | Taxi | `drivers` `passengers` `trips` `payments` `complaints` |
-| `delivery` | Courier delivery | `couriers` `parcels` `trackingEvents` `ratings` `payments` |
-| `flights` | Flights | `flights` `passengers` `tickets` `crew` `baggage` |
-| `buses` | Intercity buses | `routes` `trips` `tickets` `routeStops` `tripReviews` |
-| `carservice` | Car service | `customers` `cars` `mechanics` `jobs` `bookings` `jobReviews` |
+| `taxi` | Taksi | `drivers` `passengers` `trips` `payments` `complaints` |
+| `delivery` | Kuryer çatdırılması | `couriers` `parcels` `trackingEvents` `ratings` `payments` |
+| `flights` | Uçuşlar | `flights` `passengers` `tickets` `crew` `baggage` |
+| `buses` | Şəhərlərarası avtobuslar | `routes` `trips` `tickets` `routeStops` `tripReviews` |
+| `carservice` | Avtoservis | `customers` `cars` `mechanics` `jobs` `bookings` `jobReviews` |
 
-**Tourism and services** (`leisure`)
+**Turizm və xidmət** (`leisure`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `restaurant` | Restaurant | `customers` `dishes` `orders` `orderItems` `reservations` `diningTables` `dishReviews` `payments` |
-| `hotel` | Hotel | `rooms` `guests` `bookings` `reviews` `payments` `roomServices` `cleanings` |
-| `tours` | Tours | `guides` `tours` `travellers` `bookings` `tourStops` `questions` |
-| `beauty` | Beauty salon | `services` `masters` `clients` `visits` `workingHours` `visitReviews` |
-| `wedding` | Weddings | `weddings` `guests` `gifts` `expenses` `weddingTasks` |
+| `restaurant` | Restoran | `customers` `dishes` `orders` `orderItems` `reservations` `diningTables` `dishReviews` `payments` |
+| `hotel` | Otel | `rooms` `guests` `bookings` `reviews` `payments` `roomServices` `cleanings` |
+| `tours` | Turlar | `guides` `tours` `travellers` `bookings` `tourStops` `questions` |
+| `beauty` | Gözəllik salonu | `services` `masters` `clients` `visits` `workingHours` `visitReviews` |
+| `wedding` | Toylar | `weddings` `guests` `gifts` `expenses` `weddingTasks` |
 
-**Culture and sport** (`culture`)
+**Mədəniyyət və idman** (`culture`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `cinema` | Cinema | `films` `halls` `screenings` `tickets` `filmReviews` `snackSales` |
-| `museum` | Museum | `halls` `exhibits` `visits` `exhibitions` `feedback` |
-| `football` | Football league | `leagues` `teams` `players` `matches` `goals` `standings` `cautions` `transfers` |
-| `games` | Online game | `players` `matches` `purchases` `achievements` `friendships` |
-| `blog` | Blog | `authors` `articles` `comments` `likes` `subscribers` |
+| `cinema` | Kinoteatr | `films` `halls` `screenings` `tickets` `filmReviews` `snackSales` |
+| `museum` | Muzey | `halls` `exhibits` `visits` `exhibitions` `feedback` |
+| `football` | Futbol liqası | `leagues` `teams` `players` `matches` `goals` `standings` `cautions` `transfers` |
+| `games` | Onlayn oyun | `players` `matches` `purchases` `achievements` `friendships` |
+| `blog` | Bloq | `authors` `articles` `comments` `likes` `subscribers` |
 
-**Technology** (`tech`)
+**Texnologiya** (`tech`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `social` | Social network | `users` `posts` `comments` `likes` `follows` `directMessages` `stories` |
-| `support` | Customer support | `agents` `customers` `tickets` `replies` `helpArticles` `attachments` |
-| `projects` | Project management | `members` `projects` `tasks` `timeLogs` `milestones` `taskComments` |
-| `analytics` | Website analytics | `visitors` `sessions` `pageViews` `events` `campaigns` |
-| `smarthome` | Smart home | `homes` `devices` `readings` `alerts` `automations` |
-| `telecom` | Mobile operator | `plans` `subscribers` `usage` `topUps` `supportCalls` |
+| `social` | Sosial şəbəkə | `users` `posts` `comments` `likes` `follows` `directMessages` `stories` |
+| `support` | Müştəri dəstəyi | `agents` `customers` `tickets` `replies` `helpArticles` `attachments` |
+| `projects` | Layihə idarəetməsi | `members` `projects` `tasks` `timeLogs` `milestones` `taskComments` |
+| `analytics` | Sayt statistikası | `visitors` `sessions` `pageViews` `events` `campaigns` |
+| `smarthome` | Ağıllı ev | `homes` `devices` `readings` `alerts` `automations` |
+| `telecom` | Mobil operator | `plans` `subscribers` `usage` `topUps` `supportCalls` |
 
-**Society and environment** (`society`)
+**Cəmiyyət və ətraf mühit** (`society`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `utilities` | Utilities | `households` `bills` `payments` `outages` |
-| `appeals` | Citizen appeals | `citizens` `appeals` `answers` `statusChanges` `votes` |
-| `surveys` | Surveys | `surveys` `questions` `respondents` `answers` `results` `invitations` |
-| `charity` | Charity | `donors` `campaigns` `donations` `volunteers` `expenses` |
-| `airquality` | Air quality | `stations` `measurements` `alerts` `maintenance` |
+| `utilities` | Kommunal xidmətlər | `households` `bills` `payments` `outages` |
+| `appeals` | Vətəndaş müraciətləri | `citizens` `appeals` `answers` `statusChanges` `votes` |
+| `surveys` | Sorğular | `surveys` `questions` `respondents` `answers` `results` `invitations` |
+| `charity` | Xeyriyyə | `donors` `campaigns` `donations` `volunteers` `expenses` |
+| `airquality` | Havanın keyfiyyəti | `stations` `measurements` `alerts` `maintenance` |
 
-**Industry and farming** (`industry`)
+**Sənaye və kənd təsərrüfatı** (`industry`)
 
-| Topic | What it is | Tables |
+| Mövzu | Nədir | Cədvəllər |
 |---|---|---|
-| `farm` | Farms | `farms` `fields` `harvests` `animals` `equipment` `sales` |
-| `factory` | Factory | `lines` `workers` `batches` `defects` `shipments` `maintenance` |
-| `construction` | Construction | `sites` `workers` `purchases` `reports` `inspections` `equipment` |
-| `energy` | Renewable energy | `plants` `production` `forecasts` `maintenance` |
+| `farm` | Fermer təsərrüfatı | `farms` `fields` `harvests` `animals` `equipment` `sales` |
+| `factory` | Zavod | `lines` `workers` `batches` `defects` `shipments` `maintenance` |
+| `construction` | Tikinti | `sites` `workers` `purchases` `reports` `inspections` `equipment` |
+| `energy` | Bərpa olunan enerji | `plants` `production` `forecasts` `maintenance` |
 
-## Test logins
+## Test hesabları
 
-Every topic also has three tables for testing sign-in and sign-up:
+Hər mövzuda giriş və qeydiyyatı yoxlamaq üçün daha üç cədvəl var:
 
-| Table | What is in it |
+| Cədvəl | İçində nə var |
 |---|---|
-| `accounts` | Users with `email`, `username`, `password`, `role`, `emailVerified` and `blocked`. `linkedTable` and `linkedRecord` show whose account it is, for example row 5 of `customers` |
-| `loginTests` | 18 things to type into your forms, and the answer a good app gives: wrong password, blocked user, spaces, capital letters, empty fields, SQL in the email |
-| `signIns` | Past sign-ins with device, browser and time |
+| `accounts` | İstifadəçilər: `email`, `username`, `password`, `role`, `emailVerified`, `blocked`. `linkedTable` və `linkedRecord` hesabın kimə aid olduğunu göstərir, məsələn, `customers` cədvəlinin 5-ci sətri |
+| `loginTests` | Formalara yazmaq üçün 18 nümunə və yaxşı tətbiqin verməli olduğu cavab: səhv parol, bloklanmış istifadəçi, boşluqlar, böyük hərflər, boş sahələr, e-poçt yerinə SQL |
+| `signIns` | Əvvəlki girişlər: cihaz, brauzer və vaxt |
 
-The first five accounts are the same everywhere, so they are easy to remember. The password of every account is `Test1234!`
+İlk beş hesab hər yerdə eynidir, ona görə yadda saxlamaq asandır. Bütün hesabların parolu `Test1234!`
 
-| Email | What it is for |
+| E-poçt | Nə üçündür |
 |---|---|
 | `admin@example.com` | Administrator |
-| `manager@example.com` | Manager |
-| `user@example.com` | Ordinary user |
-| `blocked@example.com` | Must not get in |
-| `unverified@example.com` | Has not confirmed the email |
+| `manager@example.com` | Menecer |
+| `user@example.com` | Adi istifadəçi |
+| `blocked@example.com` | Daxil ola bilməməlidir |
+| `unverified@example.com` | E-poçtunu təsdiqləməyib |
 
-Choose another password with `--password "MyTest#2026"`, or on the page.
+Başqa parol üçün `--password "MyTest#2026"` yazın və ya səhifədə dəyişin.
 
-- **These accounts do not exist in your app yet.** Load them into its database, or create them through your sign-up code. [The walkthrough](docs/guide.md#test-logins) shows how.
-- Emails end in `example.com`, so confirmation letters never arrive. Mark them as confirmed in your test database.
-- **Never load them into a live site.** Everyone can read this password.
+- **Bu hesablar hələ tətbiqinizdə yoxdur.** Onları bazaya yükləyin və ya qeydiyyat kodunuzla yaradın. [Bələdçi](docs/guide.md#test-hesabları) necə edildiyini göstərir.
+- E-poçtlar `example.com` ilə bitir, ona görə təsdiq məktubu heç vaxt çatmır. Test bazasında onları təsdiqlənmiş kimi qeyd edin.
+- **Heç vaxt işləyən sayta yükləməyin.** Bu parolu hamı oxuya bilər.
 
-## Commands
+## Əmrlər
 
-| Command | What it does |
+| Əmr | Nə edir |
 |---|---|
-| `azfaker serve` | Opens the page on localhost. `--port 5000` changes the port |
-| `azfaker topics` | Shows every topic and sector |
-| `azfaker make hotel,school --out data` | Saves these topics |
-| `azfaker make health --out data` | Saves a whole sector |
-| `azfaker make all --size 1000 --out data` | Saves everything |
-| `azfaker scene hotel` | Prints one topic instead of saving it |
-| `azfaker list` | Shows the 31 single types |
-| `azfaker person --count 100` | Makes one kind of record |
+| `azfaker serve` | Səhifəni localhost-da açır. `--port 5000` portu dəyişir |
+| `azfaker topics` | Bütün mövzu və sahələri göstərir |
+| `azfaker make hotel,school --out data` | Bu mövzuları yazır |
+| `azfaker make health --out data` | Bütöv sahəni yazır |
+| `azfaker make all --size 1000 --out data` | Hamısını yazır |
+| `azfaker scene hotel` | Mövzunu fayla yazmır, ekranda göstərir |
+| `azfaker list` | 31 ayrı növü göstərir |
+| `azfaker person --count 100` | Bir növ qeyd yaradır |
 
-The options you will use most:
+Ən çox lazım olan seçimlər:
 
-| Option | Meaning |
+| Seçim | Mənası |
 |---|---|
-| `--size 500` | How many main records. The other tables grow with it (20) |
-| `--format csv` | `json`, `jsonl`, `csv` or `sql` (json) |
-| `--out data` | The folder to save in |
-| `--seed 7` | The same seed gives the same data every time |
-| `--set city=Gəncə` | Only one city |
-| `--password abc` | Password of the test logins (Test1234!) |
-| `--excel` | CSV that shows `ə`, `ş`, `ı` correctly in Excel |
-| `--create` | SQL with `CREATE TABLE` |
-| `--dialect mysql` | `postgres`, `mysql` or `sqlite` (postgres) |
-| `--force` | Replace files that already exist. Without it, nothing is overwritten |
+| `--size 500` | Əsas qeydlərin sayı. Digər cədvəllər ona görə böyüyür (20) |
+| `--format csv` | `json`, `jsonl`, `csv` və ya `sql` (json) |
+| `--out data` | Yazılacaq qovluq |
+| `--seed 7` | Eyni toxum həmişə eyni məlumatı verir |
+| `--set city=Gəncə` | Yalnız bir şəhər |
+| `--password abc` | Test hesablarının parolu (Test1234!) |
+| `--excel` | Excel-də `ə`, `ş`, `ı` hərflərini düzgün göstərən CSV |
+| `--create` | `CREATE TABLE` ilə SQL |
+| `--dialect mysql` | `postgres`, `mysql` və ya `sqlite` (postgres) |
+| `--force` | Mövcud faylları əvəz edir. Bunsuz heç nə silinmir |
 
-`azfaker --help` shows them all.
+`azfaker --help` hamısını göstərir.
 
-## Examples
+## Nümunələr
 
-**Fill a Postgres or Supabase test database**
+**Postgres və ya Supabase test bazasını doldurun**
 
 ```sh
 npx azfaker make shop --size 100 --seed 7 --format sql --create --out seed
 ```
 
-Run `seed/shop.sql` in your **test** database. The tables are called `shop_customers`, `shop_orders` and so on, so many topics fit in one database.
+`seed/shop.sql` faylını **test** bazasında işə salın. Cədvəllər `shop_customers`, `shop_orders` kimi adlanır, ona görə bir bazaya çox mövzu sığır.
 
-**100 women from Gəncə, for Excel**
+**Excel üçün Gəncədən 100 qadın**
 
 ```sh
 npx azfaker person --count 100 --set city=Gəncə --set gender=qadın --format csv --excel --out people.csv
 ```
 
-**A big dataset**
+**Böyük məlumat dəsti**
 
 ```sh
 npx azfaker make all --size 1000 --format csv --out big
 ```
 
-This makes about 900,000 rows (60 MB) in about 15 seconds. Files are written piece by piece. The records of one topic are kept in memory while it is made, so very big sizes need more memory.
+Təxminən 15 saniyəyə 900 000 sətir (60 MB) yaradır. Fayllar hissə-hissə yazılır. Hər mövzunun qeydləri hazırlanarkən yaddaşda saxlanılır, ona görə çox böyük ölçülər daha çox yaddaş istəyir.
 
-**Your own shape, in code**
+**Kodda öz formanız**
 
 ```js
 az.custom({ ad: 'person.fullName', şəhər: 'person.address.city', avto: 'vehicle.title' })
 ```
 
-## Single types
+## Ayrı növlər
 
-| Group | Types |
+| Qrup | Növlər |
 |---|---|
-| People | `person` `family` `student` |
-| Contacts and places | `address` `city` `phone` `landline` `email` |
-| Work | `company` `job` |
-| Selling | `product` `order` `service` `vehicle` `property` `dish` |
-| Activity | `review` `message` `notification` `article` `event` `appointment` `transaction` `trip` |
-| Other | `weather` `holiday` `color` `sentence` `paragraph` `proverb` `hardText` |
+| İnsanlar | `person` `family` `student` |
+| Əlaqə və yerlər | `address` `city` `phone` `landline` `email` |
+| İş | `company` `job` |
+| Satış | `product` `order` `service` `vehicle` `property` `dish` |
+| Fəaliyyət | `review` `message` `notification` `article` `event` `appointment` `transaction` `trip` |
+| Digər | `weather` `holiday` `color` `sentence` `paragraph` `proverb` `hardText` |
 
-[The walkthrough](docs/guide.md) explains every type, field and option, and has recipes for tests and mock APIs.
+[Bələdçi](docs/guide.md) hər növü, sahəni və seçimi izah edir, testlər üçün hazır nümunələr verir.
 
-## The details agree
+## Məlumatlar bir-birinə uyğundur
 
-- `-ov` becomes `-ova` for women, `oğlu` and `qızı` match, and children carry their father's name.
-- The postcode belongs to the city. Children have no job, and older cars are cheaper.
-- Totals add up: an order equals its items, a loan balance equals its payments, and a league table equals its matches.
-- A hotel room is never booked twice for one night, and warehouse stock never falls below zero.
-- Every link leads to a record that exists.
+- Qadın soyadı `-ova` ilə bitir, `oğlu` və `qızı` düzgündür, uşaqlar atalarının adını daşıyır.
+- Poçt indeksi şəhərə uyğundur. Uşaqların işi yoxdur, köhnə avtomobillər ucuzdur.
+- Cəmlər düz gəlir: sifariş məhsullarına, kreditin qalığı ödənişlərinə, turnir cədvəli oyunlara uyğundur.
+- Otel otağı bir gecəyə iki dəfə verilmir, anbar qalığı sıfırdan aşağı düşmür.
+- Hər bağlantı mövcud qeydə aparır.
 
-## Safe by design
+## Təhlükəsizlik
 
-- **No official numbers.** There is no FIN, ID card, passport or serial number, VÖEN, bank account, card, car plate or VIN. A made-up one could belong to a real person.
-- **Phone numbers have `000` after the operator code**, so they have the right shape without looking like an ordinary subscriber's number. Even so, never call or message them.
-- **Emails and websites** use `example.com` and `.example`, which nobody can register.
-- People and companies are random combinations. A match with a real one is a coincidence.
-- Medical, loan, tax and energy numbers are only roughly realistic. Do not base decisions on them.
+- **Rəsmi nömrə yoxdur.** FİN, şəxsiyyət vəsiqəsi, pasport və seriya nömrəsi, VÖEN, bank hesabı, kart, avtomobil nömrəsi və VIN yaradılmır. Uydurma nömrə real insana aid ola bilər.
+- **Telefonlarda operator kodundan sonra `000` gəlir.** Forma düzgündür, amma adi abunəçi nömrəsinə oxşamır. Yenə də bu nömrələrə zəng etməyin və mesaj yazmayın.
+- **E-poçt və saytlar** `example.com` və `.example` ilə bitir. Bunları heç kim qeydiyyatdan keçirə bilməz.
+- İnsan və şirkət adları təsadüfi birləşmələrdir. Real adla üst-üstə düşsə, bu, təsadüfdür.
+- Tibb, kredit, vergi və enerji rəqəmləri yalnız təxminidir. Onlara əsasən qərar verməyin.
 
-Use it for testing, demos and learning. Do not use it to pretend that fake customers, reviews or sales are real.
+Yalnız test, nümayiş və öyrənmək üçün istifadə edin. Saxta müştəri, rəy və ya satışı həqiqi kimi göstərməyin.
 
-## Help improve it
+## Kömək edin
 
-The lists are in [`src/data`](src/data), as plain text. Add a name, a dish or a sentence, run `npm test`, and open a pull request.
+Siyahılar [`src/data`](src/data) qovluğunda adi mətn şəklindədir. Ad, yemək və ya cümlə əlavə edin, `npm test` işlədin və pull request göndərin.
 
 ```sh
 git clone https://github.com/srxnvseid/azfaker.git
@@ -321,12 +321,12 @@ npm start
 npm test
 ```
 
-There is nothing to install: azfaker has no dependencies.
+Heç nə quraşdırmaq lazım deyil: azfaker başqa paketlərdən asılı deyil.
 
-## Sources
+## Mənbələr
 
-City names, coordinates and postcodes come from [Wikidata](https://www.wikidata.org) (CC0). Operator and area codes were checked against [Wikipedia](https://en.wikipedia.org/wiki/Telephone_numbers_in_Azerbaijan). Prices, salaries, names and texts are written by hand and are only roughly realistic.
+Şəhər adları, koordinatlar və poçt indeksləri [Wikidata](https://www.wikidata.org) saytındandır (CC0). Operator və şəhər kodları [Vikipediya](https://en.wikipedia.org/wiki/Telephone_numbers_in_Azerbaijan) ilə yoxlanılıb. Qiymətlər, maaşlar, adlar və mətnlər əl ilə yazılıb və yalnız təxminidir.
 
-## License
+## Lisenziya
 
 [MIT](LICENSE)

@@ -26,7 +26,7 @@ export interface Product { name: string; slug: string; category: string; descrip
 export interface OrderItem { name: string; unit: string; price: number; quantity: number; total: number }
 export interface Order { customer: { fullName: string; phone: string; email: string }; items: OrderItem[]; status: string; subtotal: number; delivery: number; total: number; currency: 'AZN'; payment: string; paid: boolean; note: string | null; createdAt: string; deliveredAt: string | null; address: string }
 export interface HardText { case: string; value: string; why: string }
-/** Records whose fields are listed in docs/guide.md */
+/** Records whose fields are listed in docs/guide.en.md */
 export type Row = Record<string, any>
 
 export interface Types {

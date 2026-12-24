@@ -1,30 +1,30 @@
-# azfaker walkthrough
+# azfaker bələdçisi
 
-[Azərbaycanca](guide.az.md) · [Back to the README](../README.md)
+[English](guide.en.md) · [README-ə qayıt](../README.md)
 
-Read steps 1–4 first. They take about ten minutes and cover most needs. The rest is there to look things up.
+Əvvəlcə 1–4-cü addımları oxuyun. Təxminən on dəqiqə çəkir və çox vaxt kifayət edir. Qalanına lazım olanda baxarsınız.
 
-1. [Install and make one person](#1-install-and-make-one-person)
-2. [Make many records](#2-make-many-records)
-3. [Get the same data every time](#3-get-the-same-data-every-time)
-4. [Choose what you get](#4-choose-what-you-get)
-5. [Every type](#5-every-type)
-6. [Your own shape](#6-your-own-shape)
-7. [Topics: linked tables](#7-topics-linked-tables)
-8. [Save as JSON, CSV or SQL](#8-save-as-json-csv-or-sql)
-9. [The page and the commands](#9-the-page-and-the-commands)
-10. [Find bugs with hard texts](#10-find-bugs-with-hard-texts)
-11. [Recipes](#11-recipes)
-12. [Text helpers and raw lists](#12-text-helpers-and-raw-lists)
-13. [Problems and answers](#13-problems-and-answers)
+1. [Quraşdırın və bir insan yaradın](#1-quraşdırın-və-bir-insan-yaradın)
+2. [Çoxlu qeyd yaradın](#2-çoxlu-qeyd-yaradın)
+3. [Hər dəfə eyni məlumatı alın](#3-hər-dəfə-eyni-məlumatı-alın)
+4. [Nə alacağınızı seçin](#4-nə-alacağınızı-seçin)
+5. [Bütün növlər](#5-bütün-növlər)
+6. [Öz formanız](#6-öz-formanız)
+7. [Mövzular: bağlı cədvəllər](#7-mövzular-bağlı-cədvəllər)
+8. [JSON, CSV və ya SQL kimi saxlayın](#8-json-csv-və-ya-sql-kimi-saxlayın)
+9. [Səhifə və əmrlər](#9-səhifə-və-əmrlər)
+10. [Çətin mətnlərlə səhv tapın](#10-çətin-mətnlərlə-səhv-tapın)
+11. [Hazır nümunələr](#11-hazır-nümunələr)
+12. [Mətn köməkçiləri və siyahılar](#12-mətn-köməkçiləri-və-siyahılar)
+13. [Suallar və cavablar](#13-suallar-və-cavablar)
 
-## 1. Install and make one person
+## 1. Quraşdırın və bir insan yaradın
 
 ```sh
 npm install --save-dev github:srxnvseid/azfaker
 ```
 
-Create `try.mjs`:
+`try.mjs` faylı yaradın:
 
 ```js
 import { createFaker } from 'azfaker'
@@ -33,24 +33,24 @@ const az = createFaker()
 console.log(az.person())
 ```
 
-Run it with `node try.mjs`. You get one adult with about 35 details: name, birth date, job, salary, hobbies, address and more. Run it again and you get someone else.
+`node try.mjs` ilə işə salın. Təxminən 35 məlumatı olan bir insan alacaqsınız: ad, doğum tarixi, iş, maaş, hobbi, ünvan və s. Yenidən işə salsanız, başqa insan çıxacaq.
 
-The details depend on each other. A child has no job, a student has a university, and only people with a degree become doctors.
+Məlumatlar bir-birinə bağlıdır. Uşağın işi olmur, tələbənin universiteti olur, həkim isə yalnız ali təhsilli insan ola bilər.
 
-## 2. Make many records
+## 2. Çoxlu qeyd yaradın
 
 ```js
 const people = az.many('person', 100)
 const cars = az.many('vehicle', 20)
 ```
 
-`many` adds an `id` that starts at 1. Types that return plain text, such as `sentence`, give a list of texts without an id.
+`many` hər qeydə 1-dən başlayan `id` əlavə edir. `sentence` kimi mətn verən növlər id-siz mətn siyahısı qaytarır.
 
-Emails never repeat within one faker. Phone numbers can repeat in large sets, because only 80,000 safe mobile numbers exist.
+Bir `createFaker` daxilində e-poçtlar təkrarlanmır. Telefonlar böyük siyahılarda təkrarlana bilər, çünki cəmi 80 000 təhlükəsiz mobil nömrə var.
 
-## 3. Get the same data every time
+## 3. Hər dəfə eyni məlumatı alın
 
-Random data makes tests fail at random. Give a seed, and the same code always makes the same data:
+Təsadüfi məlumat testləri də təsadüfi pozur. Toxum (`seed`) versəniz, eyni kod həmişə eyni məlumatı yaradır:
 
 ```js
 const a = createFaker({ seed: 7 }).person()
@@ -58,28 +58,28 @@ const b = createFaker({ seed: 7 }).person()
 a.fullName === b.fullName   // true
 ```
 
-- A seed can be a number or a text, such as `'checkout-test'`.
-- Order matters. If you add a call in the middle, everything after it changes. Give each test its own faker.
-- With a seed, "today" is always 1 January 2026, so ages do not change next year. Set your own day with `now`:
+- Toxum rəqəm və ya `'checkout-test'` kimi mətn ola bilər.
+- Ardıcıllıq vacibdir. Ortaya yeni çağırış əlavə etsəniz, ondan sonrakı hər şey dəyişir. Hər testə ayrıca `createFaker` verin.
+- Toxum olanda "bu gün" həmişə 1 yanvar 2026-dır, ona görə yaşlar gələn il dəyişmir. Öz tarixinizi `now` ilə verin:
 
 ```js
 createFaker({ seed: 7, now: '2027-06-01' })
 ```
 
-- A new version of azfaker with longer lists can give different data for the same seed.
+- azfaker-in yeni versiyasında siyahılar uzansa, eyni toxum başqa nəticə verə bilər.
 
-## 4. Choose what you get
+## 4. Nə alacağınızı seçin
 
-Most types take options. `many` takes them last:
+Növlərin çoxunun seçimləri var. `many` onları sonda qəbul edir:
 
 ```js
 az.person({ gender: 'qadın', minAge: 20, maxAge: 30, city: 'Gəncə' })
 az.many('product', 50, { category: 'Ərzaq' })
 ```
 
-You do not need Azerbaijani letters in options. `gence`, `Ganja` and `Гянджа` all mean Gəncə, and `erzaq` means Ərzaq.
+Seçimlərdə Azərbaycan hərfləri məcburi deyil. `gence`, `Ganja` və `Гянджа` eyni şəhərdir, `erzaq` da Ərzaq deməkdir.
 
-A wrong value stops with a message that lists the right ones:
+Səhv yazsanız, düzgün variantları göstərən mesaj çıxır:
 
 ```js
 try {
@@ -89,99 +89,99 @@ try {
 }
 ```
 
-`city` and `region` work in every type marked "place" below. The regions are the 14 economic regions, for example `Qarabağ` or `Lənkəran-Astara`. Big cities come up more often, as in real life.
+`city` və `region` aşağıda "yer" yazılan bütün növlərdə işləyir. Regionlar 14 iqtisadi rayondur, məsələn, `Qarabağ` və ya `Lənkəran-Astara`. Həyatda olduğu kimi, böyük şəhərlər daha tez-tez çıxır.
 
-## 5. Every type
+## 5. Bütün növlər
 
-Dates and times are ISO texts in UTC. Baku is 4 hours ahead. Prices are in AZN. Records with a price also have `currency: 'AZN'`.
+Tarix və saatlar ISO formatında, UTC ilə verilir. Bakı vaxtı 4 saat irəlidir. Qiymətlər manatladır. Qiyməti olan qeydlərdə `currency: 'AZN'` da olur.
 
-### People
+### İnsanlar
 
-| Type | Options | What it gives |
+| Növ | Seçimlər | Nə verir |
 |---|---|---|
-| `person` | place, `gender`, `minAge`, `maxAge`, `surname`, `fatherName`, `maritalStatus`, `children`, `home` | One person |
-| `family` | place, `children` (0–10), `surname` | `surname`, `address`, `members` with a `role`: ata, ana, oğul, qız |
-| `student` | same as `person` | A person plus `faculty`, `programme`, `year`, `group`, `grades`, `average`, `scholarship` |
+| `person` | yer, `gender`, `minAge`, `maxAge`, `surname`, `fatherName`, `maritalStatus`, `children`, `home` | Bir insan |
+| `family` | yer, `children` (0–10), `surname` | `surname`, `address`, `members`. Hər üzvün `role` sahəsi var: ata, ana, oğul, qız |
+| `student` | `person` ilə eyni | İnsan və əlavə olaraq `faculty`, `programme`, `year`, `group`, `grades`, `average`, `scholarship` |
 
-The fields of a person:
+İnsanın sahələri:
 
-| Group | Fields |
+| Qrup | Sahələr |
 |---|---|
-| Name | `firstName` `lastName` `patronymic` `fullName` `officialName` `initials` `cyrillicName` `asciiName` |
-| Life | `gender` `birthDate` `age` `zodiac` `maritalStatus` `children` |
-| Contact | `phone` `operator` `email` `username` |
-| Work and study | `occupation` `job` `sector` `company` `salary` `education` `university` |
-| Personal | `languages` `hobbies` `bloodType` `height` `weight` |
-| Place | `address` (every field is in the next table) |
-| Account | `registeredAt` `active` |
+| Ad | `firstName` `lastName` `patronymic` `fullName` `officialName` `initials` `cyrillicName` `asciiName` |
+| Həyat | `gender` `birthDate` `age` `zodiac` `maritalStatus` `children` |
+| Əlaqə | `phone` `operator` `email` `username` |
+| İş və təhsil | `occupation` `job` `sector` `company` `salary` `education` `university` |
+| Şəxsi | `languages` `hobbies` `bloodType` `height` `weight` |
+| Yer | `address` (sahələri növbəti cədvəldədir) |
+| Hesab | `registeredAt` `active` |
 
-`null` means "does not apply". For example, children under 13 have no phone or email. Set `minAge: 0` to include children.
+`null` "aid deyil" deməkdir. Məsələn, 13 yaşdan kiçik uşağın telefonu və e-poçtu olmur. Uşaqların da çıxması üçün `minAge: 0` yazın.
 
-Write `surname` in the male form, `Əliyev`. Women get `Əliyeva` automatically.
+`surname` seçimini kişi formasında yazın: `Əliyev`. Qadınlar üçün `Əliyeva` özü yaranır.
 
-### Contacts and places
+### Əlaqə və yerlər
 
-| Type | Options | What it gives |
+| Növ | Seçimlər | Nə verir |
 |---|---|---|
-| `address` | place | `country` `region` `city` `cityEn` `cityRu` `district` `area` `metro` `street` `building` `entrance` `floor` `apartment` `postcode` `latitude` `longitude` `landmark` `full` |
-| `city` | place | One of 72 cities: `name` `en` `ru` `region` `postcode` `areaCode` `latitude` `longitude` |
+| `address` | yer | `country` `region` `city` `cityEn` `cityRu` `district` `area` `metro` `street` `building` `entrance` `floor` `apartment` `postcode` `latitude` `longitude` `landmark` `full` |
+| `city` | yer | 72 şəhərdən biri: `name` `en` `ru` `region` `postcode` `areaCode` `latitude` `longitude` |
 | `phone` | `operator`: Azercell, Bakcell, Nar, Naxtel | `number` `national` `e164` `digits` `kind` `operator` |
-| `landline` | place | Same as `phone`, with the area code of the city |
-| `email` | `name` | A text, such as `nigar.quliyeva@example.com` |
+| `landline` | yer | `phone` ilə eyni, amma şəhərin kodu ilə |
+| `email` | `name` | Mətn, məsələn, `nigar.quliyeva@example.com` |
 
-`district`, `area` and `metro` are filled only for Bakı. Coordinates are within about 1 km of the city centre, so they do not match the street.
+`district`, `area` və `metro` yalnız Bakı üçün doldurulur. Koordinatlar şəhər mərkəzindən təxminən 1 km ətrafdadır, yəni küçəyə uyğun gəlmir.
 
-### Work
+### İş
 
-| Type | Options | What it gives |
+| Növ | Seçimlər | Nə verir |
 |---|---|---|
-| `company` | place, `sector` | `name` `brand` `legalForm` `sector` `slogan` `founded` `employees` `director` `phone` `email` `website` `opens` `closes` `workDays` `address` |
-| `job` | place, `sector` | `title` `sector` `company` `city` `salaryMin` `salaryMax` `schedule` `experienceYears` `education` `languages` `requirements` `benefits` `postedAt` `deadline` |
+| `company` | yer, `sector` | `name` `brand` `legalForm` `sector` `slogan` `founded` `employees` `director` `phone` `email` `website` `opens` `closes` `workDays` `address` |
+| `job` | yer, `sector` | `title` `sector` `company` `city` `salaryMin` `salaryMax` `schedule` `experienceYears` `education` `languages` `requirements` `benefits` `postedAt` `deadline` |
 
-Sectors: İnformasiya texnologiyaları, Dizayn və media, Səhiyyə, Təhsil, Maliyyə, Hüquq, Tikinti, Sənaye, Nəqliyyat və logistika, Ticarət, Turizm və iaşə, Xidmət, Kənd təsərrüfatı, Energetika, Telekommunikasiya, Sığorta, İdman, Mədəniyyət və incəsənət, Ekologiya, Daşınmaz əmlak, Avtomobil, Qida sənayesi.
+Sahələr: İnformasiya texnologiyaları, Dizayn və media, Səhiyyə, Təhsil, Maliyyə, Hüquq, Tikinti, Sənaye, Nəqliyyat və logistika, Ticarət, Turizm və iaşə, Xidmət, Kənd təsərrüfatı, Energetika, Telekommunikasiya, Sığorta, İdman, Mədəniyyət və incəsənət, Ekologiya, Daşınmaz əmlak, Avtomobil, Qida sənayesi.
 
-### Selling
+### Satış
 
-| Type | Options | What it gives |
+| Növ | Seçimlər | Nə verir |
 |---|---|---|
 | `product` | `category` | `name` `slug` `category` `description` `price` `oldPrice` `discount` `unit` `color` `size` `stock` `rating` `reviewCount` `warrantyMonths` `addedAt` |
-| `order` | place, `category` | `customer` `items` `status` `subtotal` `delivery` `total` `payment` `paid` `note` `createdAt` `deliveredAt` `address`. The totals add up |
-| `service` | place, `category` | A listing by a local professional: `title` `category` `description` `priceType` `price` `per` `experienceYears` `provider` `city` `region` `comesToYou` `photos` `views` `rating` `status` `createdAt` |
-| `vehicle` | place, `make` | `title` `make` `model` `year` `body` `color` `engine` `fuel` `gearbox` `mileage` `owners` `price` `condition` `credit` `barter` `features` `city` `createdAt`. Older cars are cheaper |
-| `property` | place, `deal`: satış, kirayə | `title` `deal` `type` `rooms` `area` `landArea` `floor` `floors` `price` `pricePer` `repair` `heating` `documents` `furnished` `features` `address` `createdAt` |
+| `order` | yer, `category` | `customer` `items` `status` `subtotal` `delivery` `total` `payment` `paid` `note` `createdAt` `deliveredAt` `address`. Cəm həmişə düz çıxır |
+| `service` | yer, `category` | Usta və ya mütəxəssis elanı: `title` `category` `description` `priceType` `price` `per` `experienceYears` `provider` `city` `region` `comesToYou` `photos` `views` `rating` `status` `createdAt` |
+| `vehicle` | yer, `make` | `title` `make` `model` `year` `body` `color` `engine` `fuel` `gearbox` `mileage` `owners` `price` `condition` `credit` `barter` `features` `city` `createdAt`. Köhnə maşın daha ucuzdur |
+| `property` | yer, `deal`: satış, kirayə | `title` `deal` `type` `rooms` `area` `landArea` `floor` `floors` `price` `pricePer` `repair` `heating` `documents` `furnished` `features` `address` `createdAt` |
 | `dish` | `group` | `name` `slug` `group` `ingredients` `price` `cookingMinutes` `portionGrams` `calories` `spicy` `vegetarian` `available` |
 
-- Product categories: Elektronika, Məişət texnikası, Geyim, Ayaqqabı, Ev və mebel, Mətbəx, Ərzaq, Gözəllik, Uşaq, İdman, Kitab, Avtomobil, Heyvanlar.
-- Service categories: Təmir, Santexnik, Elektrik, Təmizlik, Məişət texnikası təmiri, Daşınma, Repetitor, Gözəllik, Foto və video, İT xidmətləri, Bağ və həyət, Tədbir.
-- Dish groups: Plov, Dolma, Kabab, Şorba, Xəmir yeməyi, Balıq, Toyuq, İsti yemək, Səhər yeməyi, Salat, Şirniyyat, İçki.
+- Məhsul kateqoriyaları: Elektronika, Məişət texnikası, Geyim, Ayaqqabı, Ev və mebel, Mətbəx, Ərzaq, Gözəllik, Uşaq, İdman, Kitab, Avtomobil, Heyvanlar.
+- Xidmət kateqoriyaları: Təmir, Santexnik, Elektrik, Təmizlik, Məişət texnikası təmiri, Daşınma, Repetitor, Gözəllik, Foto və video, İT xidmətləri, Bağ və həyət, Tədbir.
+- Yemək qrupları: Plov, Dolma, Kabab, Şorba, Xəmir yeməyi, Balıq, Toyuq, İsti yemək, Səhər yeməyi, Salat, Şirniyyat, İçki.
 
-### Activity
+### Fəaliyyət
 
-| Type | Options | What it gives |
+| Növ | Seçimlər | Nə verir |
 |---|---|---|
-| `review` | `rating` 1–5 | `rating` `title` `text` `author` `helpful` `verified` `reply` `createdAt`. The text fits the rating |
+| `review` | `rating` 1–5 | `rating` `title` `text` `author` `helpful` `verified` `reply` `createdAt`. Mətn qiymətə uyğundur |
 | `message` | `kind`: sual, cavab, təşəkkür, şikayət | `kind` `from` `text` `read` `sentAt` |
 | `notification` | – | `text` `channel` `read` `sentAt` |
-| `article` | – | `title` `slug` `category` `tags` `summary` `body` `author` `readingMinutes` `views` `publishedAt`. The body is filler and does not follow the title |
-| `event` | place, `category` | `title` `category` `venue` `city` `startsAt` `durationMinutes` `price` `free` `capacity` `sold` `ageLimit` |
-| `appointment` | place, `speciality` | `patient` `doctor` `speciality` `complaint` `status` `room` `price` `startsAt` `durationMinutes` `firstVisit` |
+| `article` | – | `title` `slug` `category` `tags` `summary` `body` `author` `readingMinutes` `views` `publishedAt`. Mətn doldurma üçündür, başlığa uyğun deyil |
+| `event` | yer, `category` | `title` `category` `venue` `city` `startsAt` `durationMinutes` `price` `free` `capacity` `sold` `ageLimit` |
+| `appointment` | yer, `speciality` | `patient` `doctor` `speciality` `complaint` `status` `room` `price` `startsAt` `durationMinutes` `firstVisit` |
 | `transaction` | – | `category` `direction` `amount` `method` `counterparty` `status` `createdAt` |
-| `trip` | `from`, `to` (cities) | `from` `to` `distanceKm` `durationMinutes` `price` `class` `driver` `passenger` `rating` `status` `departsAt` `arrivesAt`. Distances are estimates |
+| `trip` | `from`, `to` (şəhərlər) | `from` `to` `distanceKm` `durationMinutes` `price` `class` `driver` `passenger` `rating` `status` `departsAt` `arrivesAt`. Məsafə təxminidir |
 
-### Other
+### Digər
 
-| Type | Options | What it gives |
+| Növ | Seçimlər | Nə verir |
 |---|---|---|
-| `weather` | place, `date` | `city` `date` `high` `low` `sky` `humidity` `windKmh` `windDirection`. It fits the season, but it is not real weather |
-| `holiday` | `year` | `date` `name` `en` `dayOff` `weekday`. Ramazan and Qurban are missing, because their dates move every year |
+| `weather` | yer, `date` | `city` `date` `high` `low` `sky` `humidity` `windKmh` `windDirection`. Fəslə uyğundur, amma real hava deyil |
+| `holiday` | `year` | `date` `name` `en` `dayOff` `weekday`. Ramazan və Qurban yoxdur, çünki tarixləri hər il dəyişir |
 | `color` | – | `name` `en` `hex` |
-| `sentence`, `proverb` | – | A text |
-| `paragraph` | `sentences` | A text |
-| `hardText` | `case` | `case` `value` `why`. See [step 10](#10-find-bugs-with-hard-texts) |
+| `sentence`, `proverb` | – | Mətn |
+| `paragraph` | `sentences` | Mətn |
+| `hardText` | `case` | `case` `value` `why`. [10-cu addıma](#10-çətin-mətnlərlə-səhv-tapın) baxın |
 
-## 6. Your own shape
+## 6. Öz formanız
 
-Your table probably has other field names. Write them on the left, and where the value comes from on the right:
+Sizin cədvəldə sahə adları, yəqin ki, başqadır. Solda öz adınızı, sağda məlumatın haradan gəldiyini yazın:
 
 ```js
 const row = az.custom({
@@ -195,29 +195,29 @@ const row = az.custom({
 })
 ```
 
-Paths that start with the same type use the same record. Here the name, city and phone belong to one person.
+Eyni növlə başlayan yollar eyni qeyddən götürülür. Burada ad, şəhər və telefon bir insana aiddir.
 
-For many rows:
+Çoxlu sətir üçün:
 
 ```js
 const rows = Array.from({ length: 50 }, () => az.custom({ ad: 'person.fullName', iş: 'person.job' }))
 ```
 
-Small helpers for your functions:
+Funksiyalarınız üçün kiçik köməkçilər:
 
-| Helper | Result |
+| Köməkçi | Nəticə |
 |---|---|
-| `int(1, 6)` | A whole number from 1 to 6 |
-| `pick(list)` | One item |
-| `some(list, 3)` | Three different items |
-| `chance(0.2)` | `true` in about 20% of calls |
-| `past(30)`, `future(30)` | A time within the last or next 30 days |
+| `int(1, 6)` | 1-dən 6-ya qədər tam ədəd |
+| `pick(list)` | Bir element |
+| `some(list, 3)` | Üç fərqli element |
+| `chance(0.2)` | Təxminən 20% hallarda `true` |
+| `past(30)`, `future(30)` | Son və ya növbəti 30 gündə bir vaxt |
 
-Use these instead of `Math.random()`. Otherwise the seed cannot repeat your data.
+`Math.random()` yerinə bunlardan istifadə edin. Əks halda toxum məlumatı təkrarlaya bilməz.
 
-## 7. Topics: linked tables
+## 7. Mövzular: bağlı cədvəllər
 
-An app needs records that point at each other. A topic gives you several tables at once. In code it is called a scene:
+Tətbiqə bir-birinə bağlı qeydlər lazımdır. Mövzu bir neçə cədvəli birdən verir. Kodda onun adı `scene`-dir:
 
 ```js
 const shop = az.scene('shop', { size: 50 })
@@ -227,47 +227,47 @@ const customer = shop.customers.find((person) => person.id === order.customerId)
 const lines = shop.orderItems.filter((item) => item.orderId === order.id)
 ```
 
-There are 50 topics in 10 sectors. The [README](../README.md#the-50-topics) lists each one with its tables. In code, `az.topics` gives the list with Azerbaijani and English names, and `az.scenes` gives only the names.
+10 sahədə 50 mövzu var. [README](../README.md#50-mövzu) hər birini cədvəlləri ilə göstərir. Kodda `az.topics` siyahını Azərbaycan və ingilis adları ilə, `az.scenes` isə yalnız adları verir.
 
-- `size` is the number of main people or items (default 20). Other tables grow with it. A shop of 50 has 50 customers, 100 products and 100 orders.
-- `city` and `region` work here too: `az.scene('clinic', { city: 'Şəki' })`.
-- Links end with `Id`, and every link leads to a record that exists.
-- Ratings of listings and products are worked out from their reviews. An item without reviews has `null`.
-- Nobody reviews their own listing, and only delivered products get reviews.
-- Some tables have a fixed length, for example the 12 films of `cinema` and the 28 medicines of `pharmacy`.
-- `football` grows fast: every 16 teams make a league, and each pair plays twice. 100 teams give about 1,450 matches.
+- `size` əsas insanların və ya qeydlərin sayıdır (standart 20). Digər cədvəllər ona görə böyüyür. 50 ölçülü mağazada 50 müştəri, 100 məhsul və 100 sifariş olur.
+- `city` və `region` burada da işləyir: `az.scene('clinic', { city: 'Şəki' })`.
+- Bağlantılar `Id` ilə bitir və hər biri mövcud qeydə aparır.
+- Elan və məhsulların reytinqi öz rəylərindən hesablanır. Rəyi olmayanda `null` olur.
+- Heç kim öz elanına rəy yazmır və yalnız çatdırılmış məhsula rəy yazılır.
+- Bəzi cədvəllərin uzunluğu sabitdir. Məsələn, `cinema` mövzusunda 12 film, `pharmacy` mövzusunda 28 dərman var.
+- `football` tez böyüyür: hər 16 komanda bir liqadır və hər cütlük iki dəfə oynayır. 100 komanda təxminən 1 450 oyun deməkdir.
 
-### Test logins
+### Test hesabları
 
-Every topic also has `accounts`, `signIns` and `loginTests`. The first five accounts are always `admin@`, `manager@`, `user@`, `blocked@` and `unverified@example.com`. The password is `Test1234!`, or your own: `az.scene('shop', { password: 'MyTest#2026' })`.
+Hər mövzuda `accounts`, `signIns` və `loginTests` cədvəlləri də var. İlk beş hesab həmişə `admin@`, `manager@`, `user@`, `blocked@` və `unverified@example.com` olur. Parol `Test1234!` və ya sizin seçdiyinizdir: `az.scene('shop', { password: 'MyTest#2026' })`.
 
-The best way to load them is through the sign-up code of your app, because it stores the password the right way:
+Ən yaxşı yol onları tətbiqinizin qeydiyyat kodu ilə yaratmaqdır, çünki o, parolu düzgün saxlayır:
 
 ```js
 const { accounts, loginTests } = az.scene('shop', { size: 20 })
 
-const signUp = async ({ email, password, fullName }) => {}   // your sign-up function here
+const signUp = async ({ email, password, fullName }) => {}   // öz qeydiyyat funksiyanız
 for (const account of accounts) await signUp(account)
 
 for (const { form, email, password, expected, why } of loginTests) {
-  // type these into your form and compare its answer with "expected"
+  // bunları formaya yazın və cavabı "expected" ilə tutuşdurun
 }
 ```
 
-`expected` is one of `success`, `wrong-login`, `invalid`, `blocked`, `verify-email`, `already-exists` and `weak-password`. Your app can use other words. What matters is that it does the same thing.
+`expected` bunlardan biridir: `success`, `wrong-login`, `invalid`, `blocked`, `verify-email`, `already-exists`, `weak-password`. Tətbiqiniz başqa sözlər işlədə bilər, əsas odur ki, eyni işi görsün.
 
-If you load `accounts` as SQL, the `password` column is plain text. A login form will refuse it until you store a hash, because real apps never keep plain passwords. In Postgres, for an app that uses bcrypt:
+`accounts` cədvəlini SQL kimi yükləsəniz, `password` sütunu adi mətn olur. Hash saxlanılana qədər giriş forması onu qəbul etməyəcək, çünki real tətbiqlər parolu açıq saxlamır. bcrypt işlədən tətbiq üçün Postgres-də:
 
 ```sql
 create extension if not exists pgcrypto;
 update shop_accounts set password = crypt(password, gen_salt('bf'));
 ```
 
-In Supabase, users live in its own `auth` tables. Create them with `supabase.auth.admin.createUser({ email, password, email_confirm: true })` from a script on your computer, in a **test** project.
+Supabase-də istifadəçilər ayrıca `auth` cədvəllərindədir. Onları **test** layihəsində, öz kompüterinizdəki skriptlə yaradın: `supabase.auth.admin.createUser({ email, password, email_confirm: true })`.
 
-> **Never load these accounts into a live site.** Everyone can read the password.
+> **Bu hesabları heç vaxt işləyən sayta yükləməyin.** Parolu hamı oxuya bilər.
 
-## 8. Save as JSON, CSV or SQL
+## 8. JSON, CSV və ya SQL kimi saxlayın
 
 ```js
 import { writeFileSync } from 'node:fs'
@@ -278,17 +278,17 @@ writeFileSync('people.csv', toCSV(az.many('person', 100), { bom: true }))
 writeFileSync('shop.sql', toSQL(az.scene('shop'), { create: true }))
 ```
 
-| Function | Option | Meaning |
+| Funksiya | Seçim | Mənası |
 |---|---|---|
-| `toCSV` | `bom: true` | Excel shows ə, ş, ı correctly |
-| | `separator: ';'` | For Excel with Russian or Azerbaijani settings |
-| `toSQL` | `table: 'people'` | Table name, for a single list |
-| | `create: true` | Adds `CREATE TABLE` |
-| | `dialect` | `postgres` (default), `mysql` or `sqlite` |
-| | `prefix: 'shop_'` | Goes in front of every table name |
-| `toJSONL` | – | One record per line, for BigQuery, DuckDB or pandas |
+| `toCSV` | `bom: true` | Excel ə, ş, ı hərflərini düzgün göstərir |
+| | `separator: ';'` | Rus və ya Azərbaycan ayarlı Excel üçün |
+| `toSQL` | `table: 'people'` | Tək siyahı üçün cədvəl adı |
+| | `create: true` | `CREATE TABLE` əlavə edir |
+| | `dialect` | `postgres` (standart), `mysql` və ya `sqlite` |
+| | `prefix: 'shop_'` | Hər cədvəl adının əvvəlinə yazılır |
+| `toJSONL` | – | Hər sətirdə bir qeyd: BigQuery, DuckDB və ya pandas üçün |
 
-For very big files use `csvChunks`, `sqlChunks`, `jsonChunks` or `jsonlChunks`. They take the same options and give the text in pieces:
+Çox böyük fayllar üçün `csvChunks`, `sqlChunks`, `jsonChunks` və ya `jsonlChunks` işlədin. Seçimləri eynidir, mətni hissə-hissə verir:
 
 ```js
 import { createWriteStream } from 'node:fs'
@@ -299,35 +299,35 @@ import { csvChunks } from 'azfaker'
 await pipeline(Readable.from(csvChunks(az.many('product', 5000))), createWriteStream('products.csv'))
 ```
 
-Nested fields become flat. `address.city` stays `address.city` in CSV and becomes `address_city` in SQL. `createdAt` becomes `created_at`.
+İç-içə sahələr düz sıraya çevrilir. `address.city` CSV-də elə qalır, SQL-də `address_city` olur. `createdAt` isə `created_at` olur.
 
-`CREATE TABLE` is a quick start for tests. It has no foreign keys or indexes. If you already have tables, leave `create` out and use `custom` to match your columns.
+`CREATE TABLE` testə tez başlamaq üçündür. Xarici açar (foreign key) və indeks yaratmır. Cədvəlləriniz artıq varsa, `create` yazmayın və sütunlara uyğunlaşdırmaq üçün `custom` işlədin.
 
-> **Load SQL only into a test database.** Check the connection address before you run it.
+> **SQL faylını yalnız test bazasına yükləyin.** İşə salmazdan əvvəl qoşulma ünvanını yoxlayın.
 
-## 9. The page and the commands
+## 9. Səhifə və əmrlər
 
-### The page
+### Səhifə
 
 ```sh
 npx azfaker serve
 ```
 
-Open http://localhost:4321. If that port is busy, azfaker takes the next free one and prints the address. Stop it with Ctrl+C.
+http://localhost:4321 ünvanını açın. Port məşğuldursa, azfaker növbəti boş portu götürür və ünvanı yazır. Dayandırmaq üçün Ctrl+C basın.
 
-| Setting | Meaning |
+| Ayar | Mənası |
 |---|---|
-| Folder | Where the files go. **Browse** shows the folders on your computer |
-| Size | The number of main records, up to 20,000. For more, use the commands |
-| Format | CSV, JSON, JSON Lines or SQL |
-| City | Only people and places from one city. Topics without cities ignore it |
-| Seed | The same seed gives the same files |
-| Password | For the [test logins](#test-logins). Do not type a real one |
-| Replace existing files | Off by default, so nothing is lost by accident |
+| Qovluq | Faylların yazılacağı yer. **Seç** düyməsi kompüterinizdəki qovluqları göstərir |
+| Ölçü | Əsas qeydlərin sayı, ən çoxu 20 000. Daha çoxu üçün əmrlərdən istifadə edin |
+| Format | CSV, JSON, JSON Lines və ya SQL |
+| Şəhər | Yalnız bir şəhərin insanları və yerləri. Şəhəri olmayan mövzulara təsir etmir |
+| Toxum | Eyni toxum eyni faylları verir |
+| Parol | [Test hesabları](#test-hesabları) üçündür. Real parolunuzu yazmayın |
+| Mövcud faylları əvəz et | Heç nə təsadüfən itməsin deyə əvvəlcədən söndürülüb |
 
-The page can write files, so it is closed to everyone else. It listens only on your own computer, and every request needs a secret that only the open page has.
+Səhifə fayl yaza bilir, ona görə başqalarına bağlıdır. Yalnız öz kompüterinizdə işləyir və hər sorğu yalnız açıq səhifənin bildiyi gizli açarı tələb edir.
 
-### The commands
+### Əmrlər
 
 ```sh
 npx azfaker topics
@@ -341,28 +341,28 @@ npx azfaker person --count 100 --fields fullName,phone,address.city --format csv
 npx azfaker product --count 50 --set category=Ərzaq --format sql --table products --out products.sql
 ```
 
-`make` saves `data/hotel/rooms.csv` and so on, one file for each table. In SQL each topic is one file, `data/hotel.sql`, and its tables are called `hotel_rooms`, `hotel_guests` and so on.
+`make` hər cədvəl üçün ayrı fayl yazır: `data/hotel/rooms.csv` və s. SQL-də hər mövzu bir fayldır (`data/hotel.sql`), cədvəlləri isə `hotel_rooms`, `hotel_guests` kimi adlanır.
 
-| Flag | Meaning |
+| Açar | Mənası |
 |---|---|
-| `-n`, `--count` | How many records (10) |
-| `--size` | Size of a topic (20) |
+| `-n`, `--count` | Neçə qeyd (10) |
+| `--size` | Mövzunun ölçüsü (20) |
 | `-f`, `--format` | `json`, `jsonl`, `csv`, `sql` |
-| `--fields` | Keep only these fields of a type |
-| `--set name=value` | An option from [step 5](#5-every-type). Repeat it for more |
-| `-s`, `--seed` | Repeatable data |
-| `-o`, `--out` | For `make`, a folder. For a type, a file |
-| `--force` | Replace files that already exist |
-| `--create`, `--dialect`, `--table` | SQL settings from step 8 |
-| `--excel` | CSV that opens correctly in Excel |
-| `--password` | Password of the test logins (Test1234!) |
-| `--port` | Port of the page (4321) |
+| `--fields` | Növün yalnız bu sahələri qalsın |
+| `--set ad=dəyər` | [5-ci addımdakı](#5-bütün-növlər) seçim. Bir neçə dəfə yazmaq olar |
+| `-s`, `--seed` | Təkrarlanan məlumat |
+| `-o`, `--out` | `make` üçün qovluq, növ üçün fayl |
+| `--force` | Mövcud faylları əvəz et |
+| `--create`, `--dialect`, `--table` | 8-ci addımdakı SQL ayarları |
+| `--excel` | Excel-də düzgün açılan CSV |
+| `--password` | Test hesablarının parolu (Test1234!) |
+| `--port` | Səhifənin portu (4321) |
 
-In Windows PowerShell use `--out`, not `>`, because `>` can damage Azerbaijani letters.
+Windows PowerShell-də `>` yox, `--out` işlədin, çünki `>` Azərbaycan hərflərini poza bilər.
 
-## 10. Find bugs with hard texts
+## 10. Çətin mətnlərlə səhv tapın
 
-Most apps work with "Test User" and break with real text. `hardText` gives you the values that break them:
+Tətbiqlərin çoxu "Test User" ilə işləyir, real mətnlə pozulur. `hardText` məhz həmin mətnləri verir:
 
 ```js
 import { data } from 'azfaker'
@@ -372,50 +372,50 @@ for (const [name, value, why] of data.hardTexts) {
 }
 ```
 
-| Try this | Cases | It should |
+| Nəyi yoxlayırsınız | Hallar | Necə olmalıdır |
 |---|---|---|
-| Search | `no-diacritics`, `cyrillic`, `mixed-alphabet`, `decomposed`, `dotted-i` | Find `Şəki` when someone types `seki` |
-| Forms | `extra-spaces`, `one-letter`, `empty`, `invisible`, `non-breaking-space` | Clean the text, or explain what is wrong |
-| Layout | `long-word`, `long-text`, `emoji` | Not push the page sideways |
-| Safety | `html`, `apostrophe` | Show the text as it is, and never run it |
-| Export | `quotes`, `comma-and-newline`, `formula` | Give the same text back after import |
+| Axtarış | `no-diacritics`, `cyrillic`, `mixed-alphabet`, `decomposed`, `dotted-i` | `seki` yazanda `Şəki` tapılsın |
+| Formalar | `extra-spaces`, `one-letter`, `empty`, `invisible`, `non-breaking-space` | Mətn təmizlənsin və ya səhv izah olunsun |
+| Görünüş | `long-word`, `long-text`, `emoji` | Səhifə yana sürüşməsin |
+| Təhlükəsizlik | `html`, `apostrophe` | Mətn olduğu kimi görünsün, heç vaxt icra olunmasın |
+| İxrac | `quotes`, `comma-and-newline`, `formula` | Geri yükləyəndə eyni mətn alınsın |
 
-A test that goes through all of them:
+Hamısını yoxlayan test:
 
 ```js
 import assert from 'node:assert/strict'
 
-const save = (name) => name.trim()          // your function here
+const save = (name) => name.trim()          // öz funksiyanız
 
 for (const [name, value] of data.hardTexts) {
   assert.doesNotThrow(() => save(value), name)
 }
 ```
 
-## 11. Recipes
+## 11. Hazır nümunələr
 
-**Fill a Postgres or Supabase test database**
+**Postgres və ya Supabase test bazasını doldurmaq**
 
 ```sh
 npx azfaker make marketplace --size 100 --seed 7 --format sql --create --out seed
 ```
 
-Paste `seed/marketplace.sql` into the SQL editor of your **test** project, or run it with `psql "$TEST_DATABASE_URL" -f seed/marketplace.sql`.
+`seed/marketplace.sql` faylını **test** layihənizin SQL redaktoruna yapışdırın və ya `psql "$TEST_DATABASE_URL" -f seed/marketplace.sql` ilə işə salın.
 
-**A test for a sign-up form**
+**Qeydiyyat forması üçün test**
 
 ```js
 import { test } from 'node:test'
 
-test('accepts Azerbaijani names', () => {
+test('Azərbaycan adlarını qəbul edir', () => {
   const az = createFaker({ seed: 'signup' })
   for (const person of az.many('person', 200)) {
-    assert.match(person.fullName, /^[\p{L} -]+$/u)   // your check here
+    assert.match(person.fullName, /^[\p{L} -]+$/u)   // öz yoxlamanız
   }
 })
 ```
 
-**A mock API without a server**
+**Sadə saxta API**
 
 ```js
 import { createServer } from 'node:http'
@@ -428,21 +428,21 @@ const server = createServer((request, response) => {
 // server.listen(3000)
 ```
 
-**A page with 3 good and 2 bad reviews**
+**3 yaxşı və 2 pis rəyi olan səhifə**
 
 ```js
 const reviews = [5, 5, 4, 2, 1].map((rating) => az.review({ rating }))
 ```
 
-**A big family from Lənkəran**
+**Lənkərandan böyük ailə**
 
 ```js
 az.family({ city: 'Lənkəran', children: 5, surname: 'Əliyev' })
 ```
 
-**In a web page, without a build step**
+**Veb səhifədə, quraşdırmadan**
 
-Copy the `src` folder next to your page:
+`src` qovluğunu səhifənizin yanına kopyalayın:
 
 ```html
 <script type="module">
@@ -451,7 +451,7 @@ Copy the `src` folder next to your page:
 </script>
 ```
 
-## 12. Text helpers and raw lists
+## 12. Mətn köməkçiləri və siyahılar
 
 ```js
 import { formatDate, lower, slugify, toAscii, toCyrillic, upper } from 'azfaker'
@@ -464,16 +464,16 @@ toCyrillic('Salam')         // 'Салам'
 formatDate('2026-03-20')    // '20 mart 2026'
 ```
 
-Every list is in `data`, for example `data.cities`, `data.dishes`, `data.holidays`, `data.maleNames`.
+Bütün siyahılar `data` içindədir, məsələn, `data.cities`, `data.dishes`, `data.holidays`, `data.maleNames`.
 
-## 13. Problems and answers
+## 13. Suallar və cavablar
 
-| Problem | Answer |
+| Problem | Cavab |
 |---|---|
-| Excel shows `É™` instead of `ə` | Use `--excel`, or `bom: true` in code |
-| Everything is in one Excel column | Use `separator: ';'` in code |
-| My form refuses the phone numbers | Some forms do not accept `000` after the operator code. Use `createFaker({ realisticPhones: true })` or `--realistic-phones`. Those numbers may belong to real people, so turn off SMS and calls first |
-| The same seed gives other data | The order of calls, the options or the azfaker version changed |
-| I need a FIN, a card number or a VÖEN | azfaker does not make them. For payments, use the test cards of your payment provider |
-| I need `require` | azfaker is an ES module. Use `import`, or `await import('azfaker')` in older files |
-| Is this safe for passwords or tokens? | No. The random numbers are predictable |
+| Excel `ə` yerinə `É™` göstərir | `--excel`, kodda isə `bom: true` işlədin |
+| Excel-də hər şey bir sütundadır | Kodda `separator: ';'` işlədin |
+| Forma telefon nömrələrini qəbul etmir | Bəzi formalar operator kodundan sonra `000` qəbul etmir. `createFaker({ realisticPhones: true })` və ya `--realistic-phones` işlədin. Bu nömrələr real insanlara aid ola bilər, ona görə əvvəlcə SMS və zəngləri söndürün |
+| Eyni toxum başqa nəticə verir | Çağırışların ardıcıllığı, seçimlər və ya azfaker versiyası dəyişib |
+| FİN, kart nömrəsi və ya VÖEN lazımdır | azfaker bunları yaratmır. Ödənişlər üçün ödəniş provayderinizin test kartlarından istifadə edin |
+| `require` lazımdır | azfaker ES moduludur. `import`, köhnə fayllarda isə `await import('azfaker')` işlədin |
+| Şifrə və ya token üçün təhlükəsizdirmi? | Xeyr. Buradakı təsadüfi ədədləri təxmin etmək olar |
