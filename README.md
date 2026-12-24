@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="88" alt="azfaker logo">
+
 # azfaker
 
 Realistic fake Azerbaijani data for testing apps. Choose from 50 topics, such as a shop, a hospital, a school or a football league, and get linked tables as JSON, CSV or SQL files in the folder you want.

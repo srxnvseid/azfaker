@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="88" alt="azfaker logo">
+
 # azfaker
 
 Tətbiqləri yoxlamaq üçün həqiqətə oxşar saxta Azərbaycan məlumatları. Mağaza, xəstəxana, məktəb və ya futbol liqası kimi 50 mövzudan seçin, bir-birinə bağlı cədvəlləri JSON, CSV və ya SQL faylı kimi istədiyiniz qovluğa yazın.
