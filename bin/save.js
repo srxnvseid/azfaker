@@ -46,6 +46,7 @@ export class FilesExist extends Error {
   constructor(paths) {
     super(`These files already exist:\n  ${paths.slice(0, 5).join('\n  ')}${paths.length > 5 ? `\n  and ${paths.length - 5} more` : ''}`)
     this.paths = paths
+    this.code = 'exists'
   }
 }
 

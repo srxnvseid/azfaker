@@ -4,13 +4,17 @@ import { createServer } from 'node:http'
 import { homedir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { createFaker, data, defaultPassword } from '../src/index.js'
+import { columnLabel, tables as tableLabels } from '../app/labels.js'
 import { FilesExist, findTopics, formats, saveTopic } from './save.js'
 
 const MAX_SIZE = 20000
 const page = new URL('../app/index.html', import.meta.url)
 
+// The page has its own Azerbaijani and English text for each code.
+const problem = (code, message) => Object.assign(new Error(message), { code })
+
 function folderPath(text) {
-  if (typeof text !== 'string' || !text.trim()) throw new Error('Choose a folder first')
+  if (typeof text !== 'string' || !text.trim()) throw problem('folder', 'Choose a folder first')
   return resolve(text.trim().replace(/^~(?=$|[\\/])/, homedir()))
 }
 
@@ -24,8 +28,8 @@ function listFolders(text) {
 
 function readOptions({ topic, size, format, seed, city, password, out, force, excel, create, dialect }) {
   const [name] = findTopics([String(topic)])
-  if (!Number.isInteger(size) || size < 1 || size > MAX_SIZE) throw new Error(`The size must be a whole number from 1 to ${MAX_SIZE}. For more, use the command line`)
-  if (password !== undefined && (typeof password !== 'string' || !password || password.length > 200)) throw new Error('The password must have 1 to 200 characters')
+  if (!Number.isInteger(size) || size < 1 || size > MAX_SIZE) throw problem('size', `The size must be a whole number from 1 to ${MAX_SIZE}. For more, use the command line`)
+  if (password !== undefined && (typeof password !== 'string' || !password || password.length > 200)) throw problem('password', 'The password must have 1 to 200 characters')
   return [name, { size, format, seed: seed === '' || seed === undefined ? undefined : String(seed), place: { ...(city && { city: String(city) }), ...(password && { password }) }, out, force: force === true, excel: excel === true, create: create === true, dialect }]
 }
 
@@ -35,7 +39,9 @@ const actions = {
   preview(body) {
     const [name, { seed, place }] = readOptions({ ...body, size: 5 })
     const scene = createFaker({ seed }).scene(name, { size: 5, ...place })
-    return { tables: Object.fromEntries(Object.entries(scene).map(([table, records]) => [table, records.slice(0, 5)])) }
+    const tables = Object.fromEntries(Object.entries(scene).map(([table, records]) => [table, records.slice(0, 5)]))
+    const columns = [...new Set(Object.values(tables).flat().flatMap(Object.keys))]
+    return { tables, labels: { tables: tableLabels, columns: Object.fromEntries(columns.map((key) => [key, columnLabel(key)])) } }
   },
   save(body) {
     const [name, options] = readOptions(body)
@@ -67,11 +73,11 @@ export function serve(port) {
     if (request.method === 'GET' && request.url === '/') return send(200, readFileSync(page, 'utf8').replace('__SECRET__', secret), 'text/html; charset=utf-8')
     const action = request.url.replace('/api/', '')
     if (request.method !== 'POST' || !Object.hasOwn(actions, action)) return send(404, { error: 'Not found' })
-    if (request.headers['x-azfaker'] !== secret) return send(403, { error: 'Reload the page' })
+    if (request.headers['x-azfaker'] !== secret) return send(403, { error: 'Reload the page', code: 'reload' })
     try {
       send(200, actions[action](await readBody(request)))
     } catch (error) {
-      send(error instanceof FilesExist ? 409 : 400, { error: error.message, exists: error instanceof FilesExist })
+      send(error instanceof FilesExist ? 409 : 400, { error: error.message, code: error.code })
     }
   })
   let tries = 0

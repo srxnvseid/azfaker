@@ -5,6 +5,7 @@ import { get } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { columnLabel, tables as tableLabels } from '../app/labels.js'
 import { serve } from '../bin/serve.js'
 import { createFaker, data, lower, slugify, toAscii, toCSV, toCyrillic, toSQL, upper } from '../src/index.js'
 
@@ -136,6 +137,13 @@ test('every topic has test logins that agree with its tables', () => {
     const found = accounts.find((account) => account.email === email.trim().toLowerCase() && account.password === password)
     if (['success', 'blocked', 'verify-email'].includes(expected)) assert.equal(expected, found.blocked ? 'blocked' : found.emailVerified ? 'success' : 'verify-email', form)
     else assert.equal(found, undefined, email)
+  }
+})
+
+test('every table and column has an Azerbaijani label for the page', () => {
+  for (const name of az.scenes) for (const [table, records] of Object.entries(az.scene(name))) {
+    assert.ok(tableLabels[table], table)
+    for (const key of new Set(records.flatMap(Object.keys))) assert.ok(columnLabel(key), key)
   }
 })
 

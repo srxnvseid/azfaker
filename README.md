@@ -38,7 +38,7 @@ Open http://localhost:4321 and:
 3. Choose the size and the format.
 4. Press **Generate**.
 
-The page is in Azerbaijani and English. It works only on your own computer: other computers and other websites cannot use it.
+The page is in Azerbaijani and English; the button at the top right switches. In Azerbaijani, **Look** also translates the table and column names. The files keep the English names, so they work in code. It works only on your own computer: other computers and other websites cannot use it.
 
 ### 2. Commands
 

@@ -4,7 +4,7 @@ Tətbiqləri yoxlamaq üçün həqiqətə oxşar saxta Azərbaycan məlumatları
 
 [English](README.md) · [Ətraflı bələdçi](docs/guide.az.md)
 
-![azfaker səhifəsi: solda mövzular, sağda qovluq və format](docs/page.jpg)
+![azfaker səhifəsi: solda mövzular, sağda qovluq və format](docs/page.az.jpg)
 
 ## Nəyə lazımdır?
 
@@ -38,7 +38,7 @@ http://localhost:4321 ünvanını açın və:
 3. Ölçünü və formatı seçin.
 4. **Yarat** düyməsini basın.
 
-Səhifə Azərbaycan və ingilis dillərindədir. Yalnız öz kompüterinizdə işləyir: başqa kompüterlər və saytlar ondan istifadə edə bilməz.
+Səhifə Azərbaycan və ingilis dillərindədir, sağ yuxarıdakı düymə dili dəyişir. **Bax** pəncərəsində cədvəl və sütun adları da Azərbaycan dilindədir. Fayllarda isə adlar ingiliscə qalır ki, kodda rahat işləsin. Yalnız öz kompüterinizdə işləyir: başqa kompüterlər və saytlar ondan istifadə edə bilməz.
 
 ### 2. Əmrlər
 
