@@ -118,6 +118,27 @@ test('numbers that depend on each other add up', () => {
   assert.ok(az.scene('tours', { size: 60 }).tours.every(({ seatsLeft }) => seatsLeft >= 0))
 })
 
+test('every topic has test logins that agree with its tables', () => {
+  for (const name of az.scenes) {
+    const scene = az.scene(name, { size: 30, password: '0123' })
+    assert.equal(new Set(scene.accounts.map(({ email }) => email)).size, scene.accounts.length, name)
+    assert.ok(scene.accounts.length > 10, name)
+    for (const { email, password, linkedTable, linkedRecord } of scene.accounts) {
+      assert.match(email, /^[a-z0-9._]+@example\.com$/)
+      assert.equal(password, '0123')
+      if (linkedTable) assert.equal(scene[linkedTable][linkedRecord - 1].email, email)
+    }
+    for (const { accountId, success } of scene.signIns) if (success) assert.ok(!scene.accounts[accountId - 1].blocked && scene.accounts[accountId - 1].emailVerified)
+    assert.ok(Object.keys(scene).length >= 7, name)
+  }
+  const { accounts, loginTests } = az.scene('shop')
+  for (const { form, email, password, expected } of loginTests.filter(({ form }) => form === 'login')) {
+    const found = accounts.find((account) => account.email === email.trim().toLowerCase() && account.password === password)
+    if (['success', 'blocked', 'verify-email'].includes(expected)) assert.equal(expected, found.blocked ? 'blocked' : found.emailVerified ? 'success' : 'verify-email', form)
+    else assert.equal(found, undefined, email)
+  }
+})
+
 test('custom shapes take fields from one record', () => {
   const row = az.custom({ ad: 'person.firstName', tam: 'person.fullName', şəhər: 'person.address.city', bal: (f) => f.int(5, 5) })
   assert.ok(row.tam.startsWith(row.ad) && row.bal === 5)
@@ -161,8 +182,8 @@ test('the local server saves files, and refuses strangers', async (t) => {
   assert.deepEqual(readdirSync(folder), [])
 
   assert.equal((await ask(body)).status, 200)
-  assert.deepEqual(readdirSync(join(folder, 'hotel')).sort(), ['bookings.csv', 'guests.csv', 'reviews.csv', 'rooms.csv'])
+  assert.deepEqual(readdirSync(join(folder, 'hotel')).sort(), ['accounts.csv', 'bookings.csv', 'cleanings.csv', 'guests.csv', 'loginTests.csv', 'payments.csv', 'reviews.csv', 'roomServices.csv', 'rooms.csv', 'signIns.csv'])
   assert.equal((await ask(body)).status, 409)
   assert.equal((await ask({ ...body, force: true })).status, 200)
-  for (const bad of [{ topic: 'nope' }, { topic: '../x' }, { size: 0 }, { size: 1e9 }, { format: 'exe' }, { out: '' }, { city: 'Paris', force: true }]) assert.equal((await ask({ ...body, ...bad })).status, 400, JSON.stringify(bad))
+  for (const bad of [{ topic: 'nope' }, { topic: '../x' }, { size: 0 }, { size: 1e9 }, { format: 'exe' }, { out: '' }, { password: '' }, { city: 'Paris', force: true }]) assert.equal((await ask({ ...body, ...bad })).status, 400, JSON.stringify(bad))
 })

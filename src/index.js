@@ -4,10 +4,12 @@ import * as things from './data/things.js'
 import * as texts from './data/texts.js'
 import * as topicLists from './data/topics.js'
 import { createRandom } from './random.js'
+import { createAccounts, createExtras, defaultPassword } from './extras.js'
 import { createScenes } from './scenes.js'
 import { createTopics } from './topics.js'
 import { lower, slugify, toAscii, toCyrillic, upper } from './text.js'
 
+export { defaultPassword } from './extras.js'
 export { csvChunks, flatten, jsonChunks, jsonlChunks, sqlChunks, toCSV, toJSONL, toSQL } from './export.js'
 export { lower, slugify, toAscii, toCyrillic, upper } from './text.js'
 export const data = { ...people, ...places, ...things, ...texts, ...topicLists }
@@ -587,10 +589,17 @@ export function createFaker({ seed, now, realisticPhones = false } = {}) {
   const scenes = { ...createScenes(faker, { orderFrom, orderLine }), ...createTopics(faker, { real, weighted, today }) }
   faker.scenes = topics.map(({ name }) => name)
   faker.topics = topics.map((topic) => ({ ...topic, sectorAz: sectors[topic.sector].az, sectorEn: sectors[topic.sector].en }))
-  faker.scene = (name, { size = 20, ...options } = {}) => {
+  const extras = createExtras(faker, { real, weighted, today })
+  faker.scene = (name, { size = 20, password = defaultPassword, ...options } = {}) => {
     if (!Object.hasOwn(scenes, name)) throw new TypeError(`Unknown scene "${name}". Use: ${faker.scenes.join(', ')}`)
     if (!Number.isInteger(size) || size < 1) throw new RangeError('"size" must be a whole number, 1 or more')
-    return scenes[name](size, Object.keys(options).length ? options : undefined)
+    if (String(password) === '') throw new TypeError('"password" must not be empty')
+    const tables = scenes[name](size, Object.keys(options).length ? options : undefined)
+    for (const [title, records] of Object.entries(extras[name](tables, size))) {
+      if (tables[title]) throw new Error(`Two tables called "${title}" in "${name}"`)
+      tables[title] = records
+    }
+    return { ...tables, ...createAccounts(faker, tables, String(password), size) }
   }
   return faker
 }

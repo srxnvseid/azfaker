@@ -237,6 +237,36 @@ There are 50 topics in 10 sectors. The [README](../README.md#the-50-topics) list
 - Some tables have a fixed length, for example the 12 films of `cinema` and the 28 medicines of `pharmacy`.
 - `football` grows fast: every 16 teams make a league, and each pair plays twice. 100 teams give about 1,450 matches.
 
+### Test logins
+
+Every topic also has `accounts`, `signIns` and `loginTests`. The first five accounts are always `admin@`, `manager@`, `user@`, `blocked@` and `unverified@example.com`. The password is `Test1234!`, or your own: `az.scene('shop', { password: 'MyTest#2026' })`.
+
+The best way to load them is through the sign-up code of your app, because it stores the password the right way:
+
+```js
+const { accounts, loginTests } = az.scene('shop', { size: 20 })
+
+const signUp = async ({ email, password, fullName }) => {}   // your sign-up function here
+for (const account of accounts) await signUp(account)
+
+for (const { form, email, password, expected, why } of loginTests) {
+  // type these into your form and compare its answer with "expected"
+}
+```
+
+`expected` is one of `success`, `wrong-login`, `invalid`, `blocked`, `verify-email`, `already-exists` and `weak-password`. Your app can use other words. What matters is that it does the same thing.
+
+If you load `accounts` as SQL, the `password` column is plain text. A login form will refuse it until you store a hash, because real apps never keep plain passwords. In Postgres, for an app that uses bcrypt:
+
+```sql
+create extension if not exists pgcrypto;
+update shop_accounts set password = crypt(password, gen_salt('bf'));
+```
+
+In Supabase, users live in its own `auth` tables. Create them with `supabase.auth.admin.createUser({ email, password, email_confirm: true })` from a script on your computer, in a **test** project.
+
+> **Never load these accounts into a live site.** Everyone can read the password.
+
 ## 8. Save as JSON, CSV or SQL
 
 ```js
@@ -292,6 +322,7 @@ Open http://localhost:4321. If that port is busy, azfaker takes the next free on
 | Format | CSV, JSON, JSON Lines or SQL |
 | City | Only people and places from one city. Topics without cities ignore it |
 | Seed | The same seed gives the same files |
+| Password | For the [test logins](#test-logins). Do not type a real one |
 | Replace existing files | Off by default, so nothing is lost by accident |
 
 The page can write files, so it is closed to everyone else. It listens only on your own computer, and every request needs a secret that only the open page has.
@@ -324,6 +355,7 @@ npx azfaker product --count 50 --set category=Ərzaq --format sql --table produc
 | `--force` | Replace files that already exist |
 | `--create`, `--dialect`, `--table` | SQL settings from step 8 |
 | `--excel` | CSV that opens correctly in Excel |
+| `--password` | Password of the test logins (Test1234!) |
 | `--port` | Port of the page (4321) |
 
 In Windows PowerShell use `--out`, not `>`, because `>` can damage Azerbaijani letters.

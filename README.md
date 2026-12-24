@@ -15,6 +15,7 @@ azfaker makes that data for you. The names, cities, streets, prices and texts ar
 Use it to:
 
 - fill a test database before you have real users
+- test sign-up and login with ready accounts
 - see how a page looks with 10,000 rows
 - show a demo without showing real people
 - check that search, forms and exports handle `ə`, `ş`, `İ/ı` and Cyrillic
@@ -55,6 +56,9 @@ test-data/
     orders.csv
     orderItems.csv
     reviews.csv
+    payments.csv
+    accounts.csv
+    ...
   hospital/
     departments.csv
     doctors.csv
@@ -85,107 +89,133 @@ After installing it in a project, the commands get shorter: `npx azfaker serve`.
 
 ## The 50 topics
 
-Each topic is a set of tables linked by id. The sector name works in commands too: `make health` saves all five health topics.
+Each topic is a set of tables linked by id. Every topic also has `accounts`, `signIns` and `loginTests`, explained in [Test logins](#test-logins). The sector name works in commands too: `make health` saves all five health topics.
 
 **Trade** (`trade`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `marketplace` | Service listings | `users` `listings` `reviews` `messages` |
-| `shop` | Online shop | `customers` `products` `orders` `orderItems` `reviews` |
-| `carmarket` | Car market | `sellers` `cars` `offers` |
-| `realestate` | Real estate | `agents` `clients` `properties` `viewings` |
-| `warehouse` | Warehouse | `warehouses` `suppliers` `items` `movements` |
+| `marketplace` | Service listings | `users` `listings` `reviews` `messages` `favourites` `reports` |
+| `shop` | Online shop | `customers` `products` `orders` `orderItems` `reviews` `cartItems` `favourites` `payments` `coupons` |
+| `carmarket` | Car market | `sellers` `cars` `offers` `favourites` `dailyViews` `inspections` |
+| `realestate` | Real estate | `agents` `clients` `properties` `viewings` `offers` `favourites` |
+| `warehouse` | Warehouse | `warehouses` `suppliers` `items` `movements` `purchaseOrders` `stockCounts` |
 
 **Health** (`health`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `clinic` | Clinic | `patients` `doctors` `appointments` |
-| `hospital` | Hospital | `departments` `doctors` `patients` `admissions` `labResults` |
-| `pharmacy` | Pharmacy | `branches` `medicines` `stock` `sales` |
-| `veterinary` | Veterinary clinic | `owners` `pets` `visits` |
-| `fitness` | Gym | `trainers` `members` `classes` `bookings` |
+| `clinic` | Clinic | `patients` `doctors` `appointments` `prescriptions` `workingHours` `bills` |
+| `hospital` | Hospital | `departments` `doctors` `patients` `admissions` `labResults` `prescriptions` `bills` |
+| `pharmacy` | Pharmacy | `branches` `medicines` `stock` `sales` `suppliers` `deliveries` `shifts` |
+| `veterinary` | Veterinary clinic | `owners` `pets` `visits` `vaccinations` `reminders` |
+| `fitness` | Gym | `trainers` `members` `classes` `bookings` `payments` `measurements` |
 
 **Education** (`learning`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `university` | University | `students` `courses` `grades` |
-| `school` | School | `teachers` `classes` `pupils` `marks` `absences` |
-| `elearning` | Online courses | `teachers` `courses` `learners` `enrolments` `reviews` |
-| `library` | Library | `books` `readers` `loans` |
+| `university` | University | `students` `courses` `grades` `timetable` `attendance` `assignments` |
+| `school` | School | `teachers` `classes` `pupils` `marks` `absences` `timetable` `homework` `schoolEvents` |
+| `elearning` | Online courses | `teachers` `courses` `learners` `enrolments` `reviews` `lessons` `payments` `certificates` |
+| `library` | Library | `books` `readers` `loans` `reservations` `bookReviews` |
 
 **Finance and office** (`money`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `finance` | Personal finance | `customers` `transactions` |
-| `loans` | Loans | `clients` `loans` `payments` |
-| `insurance` | Insurance | `clients` `policies` `claims` |
-| `invoices` | Invoices | `companies` `invoices` `invoiceItems` |
-| `hr` | Human resources | `departments` `employees` `leaves` `payslips` |
-| `jobs` | Job board | `companies` `vacancies` `candidates` `applications` |
+| `finance` | Personal finance | `customers` `transactions` `budgets` `savingsGoals` |
+| `loans` | Loans | `clients` `loans` `payments` `loanApplications` `reminders` |
+| `insurance` | Insurance | `clients` `policies` `claims` `payments` `claimDocuments` |
+| `invoices` | Invoices | `companies` `invoices` `invoiceItems` `payments` `reminders` |
+| `hr` | Human resources | `departments` `employees` `leaves` `payslips` `attendance` `trainings` `openPositions` |
+| `jobs` | Job board | `companies` `vacancies` `candidates` `applications` `interviews` `savedVacancies` |
 
 **Transport and delivery** (`transport`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `taxi` | Taxi | `drivers` `passengers` `trips` |
-| `delivery` | Courier delivery | `couriers` `parcels` `trackingEvents` |
-| `flights` | Flights | `flights` `passengers` `tickets` |
-| `buses` | Intercity buses | `routes` `trips` `tickets` |
-| `carservice` | Car service | `customers` `cars` `mechanics` `jobs` |
+| `taxi` | Taxi | `drivers` `passengers` `trips` `payments` `complaints` |
+| `delivery` | Courier delivery | `couriers` `parcels` `trackingEvents` `ratings` `payments` |
+| `flights` | Flights | `flights` `passengers` `tickets` `crew` `baggage` |
+| `buses` | Intercity buses | `routes` `trips` `tickets` `routeStops` `tripReviews` |
+| `carservice` | Car service | `customers` `cars` `mechanics` `jobs` `bookings` `jobReviews` |
 
 **Tourism and services** (`leisure`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `restaurant` | Restaurant | `customers` `dishes` `orders` `orderItems` `reservations` |
-| `hotel` | Hotel | `rooms` `guests` `bookings` `reviews` |
-| `tours` | Tours | `guides` `tours` `travellers` `bookings` |
-| `beauty` | Beauty salon | `services` `masters` `clients` `visits` |
-| `wedding` | Weddings | `weddings` `guests` `gifts` |
+| `restaurant` | Restaurant | `customers` `dishes` `orders` `orderItems` `reservations` `diningTables` `dishReviews` `payments` |
+| `hotel` | Hotel | `rooms` `guests` `bookings` `reviews` `payments` `roomServices` `cleanings` |
+| `tours` | Tours | `guides` `tours` `travellers` `bookings` `tourStops` `questions` |
+| `beauty` | Beauty salon | `services` `masters` `clients` `visits` `workingHours` `visitReviews` |
+| `wedding` | Weddings | `weddings` `guests` `gifts` `expenses` `weddingTasks` |
 
 **Culture and sport** (`culture`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `cinema` | Cinema | `films` `halls` `screenings` `tickets` |
-| `museum` | Museum | `halls` `exhibits` `visits` |
-| `football` | Football league | `leagues` `teams` `players` `matches` `goals` `standings` |
-| `games` | Online game | `players` `matches` `purchases` |
-| `blog` | Blog | `authors` `articles` `comments` |
+| `cinema` | Cinema | `films` `halls` `screenings` `tickets` `filmReviews` `snackSales` |
+| `museum` | Museum | `halls` `exhibits` `visits` `exhibitions` `feedback` |
+| `football` | Football league | `leagues` `teams` `players` `matches` `goals` `standings` `cautions` `transfers` |
+| `games` | Online game | `players` `matches` `purchases` `achievements` `friendships` |
+| `blog` | Blog | `authors` `articles` `comments` `likes` `subscribers` |
 
 **Technology** (`tech`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `social` | Social network | `users` `posts` `comments` `likes` `follows` |
-| `support` | Customer support | `agents` `customers` `tickets` `replies` |
-| `projects` | Project management | `members` `projects` `tasks` `timeLogs` |
-| `analytics` | Website analytics | `visitors` `sessions` `pageViews` |
-| `smarthome` | Smart home | `homes` `devices` `readings` |
-| `telecom` | Mobile operator | `plans` `subscribers` `usage` |
+| `social` | Social network | `users` `posts` `comments` `likes` `follows` `directMessages` `stories` |
+| `support` | Customer support | `agents` `customers` `tickets` `replies` `helpArticles` `attachments` |
+| `projects` | Project management | `members` `projects` `tasks` `timeLogs` `milestones` `taskComments` |
+| `analytics` | Website analytics | `visitors` `sessions` `pageViews` `events` `campaigns` |
+| `smarthome` | Smart home | `homes` `devices` `readings` `alerts` `automations` |
+| `telecom` | Mobile operator | `plans` `subscribers` `usage` `topUps` `supportCalls` |
 
 **Society and environment** (`society`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `utilities` | Utilities | `households` `bills` |
-| `appeals` | Citizen appeals | `citizens` `appeals` `answers` |
-| `surveys` | Surveys | `surveys` `questions` `respondents` `answers` |
-| `charity` | Charity | `donors` `campaigns` `donations` |
-| `airquality` | Air quality | `stations` `measurements` |
+| `utilities` | Utilities | `households` `bills` `payments` `outages` |
+| `appeals` | Citizen appeals | `citizens` `appeals` `answers` `statusChanges` `votes` |
+| `surveys` | Surveys | `surveys` `questions` `respondents` `answers` `results` `invitations` |
+| `charity` | Charity | `donors` `campaigns` `donations` `volunteers` `expenses` |
+| `airquality` | Air quality | `stations` `measurements` `alerts` `maintenance` |
 
 **Industry and farming** (`industry`)
 
 | Topic | What it is | Tables |
 |---|---|---|
-| `farm` | Farms | `farms` `fields` `harvests` `animals` |
-| `factory` | Factory | `lines` `workers` `batches` `defects` |
-| `construction` | Construction | `sites` `workers` `purchases` `reports` |
-| `energy` | Renewable energy | `plants` `production` |
+| `farm` | Farms | `farms` `fields` `harvests` `animals` `equipment` `sales` |
+| `factory` | Factory | `lines` `workers` `batches` `defects` `shipments` `maintenance` |
+| `construction` | Construction | `sites` `workers` `purchases` `reports` `inspections` `equipment` |
+| `energy` | Renewable energy | `plants` `production` `forecasts` `maintenance` |
+
+## Test logins
+
+Every topic also has three tables for testing sign-in and sign-up:
+
+| Table | What is in it |
+|---|---|
+| `accounts` | Users with `email`, `username`, `password`, `role`, `emailVerified` and `blocked`. `linkedTable` and `linkedRecord` show whose account it is, for example row 5 of `customers` |
+| `loginTests` | 18 things to type into your forms, and the answer a good app gives: wrong password, blocked user, spaces, capital letters, empty fields, SQL in the email |
+| `signIns` | Past sign-ins with device, browser and time |
+
+The first five accounts are the same everywhere, so they are easy to remember. The password of every account is `Test1234!`
+
+| Email | What it is for |
+|---|---|
+| `admin@example.com` | Administrator |
+| `manager@example.com` | Manager |
+| `user@example.com` | Ordinary user |
+| `blocked@example.com` | Must not get in |
+| `unverified@example.com` | Has not confirmed the email |
+
+Choose another password with `--password "MyTest#2026"`, or on the page.
+
+- **These accounts do not exist in your app yet.** Load them into its database, or create them through your sign-up code. [The walkthrough](docs/guide.md#test-logins) shows how.
+- Emails end in `example.com`, so confirmation letters never arrive. Mark them as confirmed in your test database.
+- **Never load them into a live site.** Everyone can read this password.
 
 ## Commands
 
@@ -209,6 +239,7 @@ The options you will use most:
 | `--out data` | The folder to save in |
 | `--seed 7` | The same seed gives the same data every time |
 | `--set city=Gəncə` | Only one city |
+| `--password abc` | Password of the test logins (Test1234!) |
 | `--excel` | CSV that shows `ə`, `ş`, `ı` correctly in Excel |
 | `--create` | SQL with `CREATE TABLE` |
 | `--dialect mysql` | `postgres`, `mysql` or `sqlite` (postgres) |
@@ -238,7 +269,7 @@ npx azfaker person --count 100 --set city=Gəncə --set gender=qadın --format c
 npx azfaker make all --size 1000 --format csv --out big
 ```
 
-This makes about 550,000 rows (41 MB) in about 10 seconds. Files are written piece by piece. The records of one topic are kept in memory while it is made, so very big sizes need more memory.
+This makes about 900,000 rows (60 MB) in about 15 seconds. Files are written piece by piece. The records of one topic are kept in memory while it is made, so very big sizes need more memory.
 
 **Your own shape, in code**
 

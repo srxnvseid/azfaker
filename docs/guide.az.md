@@ -237,6 +237,36 @@ const lines = shop.orderItems.filter((item) => item.orderId === order.id)
 - Bəzi cədvəllərin uzunluğu sabitdir. Məsələn, `cinema` mövzusunda 12 film, `pharmacy` mövzusunda 28 dərman var.
 - `football` tez böyüyür: hər 16 komanda bir liqadır və hər cütlük iki dəfə oynayır. 100 komanda təxminən 1 450 oyun deməkdir.
 
+### Test hesabları
+
+Hər mövzuda `accounts`, `signIns` və `loginTests` cədvəlləri də var. İlk beş hesab həmişə `admin@`, `manager@`, `user@`, `blocked@` və `unverified@example.com` olur. Parol `Test1234!` və ya sizin seçdiyinizdir: `az.scene('shop', { password: 'MyTest#2026' })`.
+
+Ən yaxşı yol onları tətbiqinizin qeydiyyat kodu ilə yaratmaqdır, çünki o, parolu düzgün saxlayır:
+
+```js
+const { accounts, loginTests } = az.scene('shop', { size: 20 })
+
+const signUp = async ({ email, password, fullName }) => {}   // öz qeydiyyat funksiyanız
+for (const account of accounts) await signUp(account)
+
+for (const { form, email, password, expected, why } of loginTests) {
+  // bunları formaya yazın və cavabı "expected" ilə tutuşdurun
+}
+```
+
+`expected` bunlardan biridir: `success`, `wrong-login`, `invalid`, `blocked`, `verify-email`, `already-exists`, `weak-password`. Tətbiqiniz başqa sözlər işlədə bilər, əsas odur ki, eyni işi görsün.
+
+`accounts` cədvəlini SQL kimi yükləsəniz, `password` sütunu adi mətn olur. Hash saxlanılana qədər giriş forması onu qəbul etməyəcək, çünki real tətbiqlər parolu açıq saxlamır. bcrypt işlədən tətbiq üçün Postgres-də:
+
+```sql
+create extension if not exists pgcrypto;
+update shop_accounts set password = crypt(password, gen_salt('bf'));
+```
+
+Supabase-də istifadəçilər ayrıca `auth` cədvəllərindədir. Onları **test** layihəsində, öz kompüterinizdəki skriptlə yaradın: `supabase.auth.admin.createUser({ email, password, email_confirm: true })`.
+
+> **Bu hesabları heç vaxt işləyən sayta yükləməyin.** Parolu hamı oxuya bilər.
+
 ## 8. JSON, CSV və ya SQL kimi saxlayın
 
 ```js
@@ -292,6 +322,7 @@ http://localhost:4321 ünvanını açın. Port məşğuldursa, azfaker növbəti
 | Format | CSV, JSON, JSON Lines və ya SQL |
 | Şəhər | Yalnız bir şəhərin insanları və yerləri. Şəhəri olmayan mövzulara təsir etmir |
 | Toxum | Eyni toxum eyni faylları verir |
+| Parol | [Test hesabları](#test-hesabları) üçündür. Real parolunuzu yazmayın |
 | Mövcud faylları əvəz et | Heç nə təsadüfən itməsin deyə əvvəlcədən söndürülüb |
 
 Səhifə fayl yaza bilir, ona görə başqalarına bağlıdır. Yalnız öz kompüterinizdə işləyir və hər sorğu yalnız açıq səhifənin bildiyi gizli açarı tələb edir.
@@ -324,6 +355,7 @@ npx azfaker product --count 50 --set category=Ərzaq --format sql --table produc
 | `--force` | Mövcud faylları əvəz et |
 | `--create`, `--dialect`, `--table` | 8-ci addımdakı SQL ayarları |
 | `--excel` | Excel-də düzgün açılan CSV |
+| `--password` | Test hesablarının parolu (Test1234!) |
 | `--port` | Səhifənin portu (4321) |
 
 Windows PowerShell-də `>` yox, `--out` işlədin, çünki `>` Azərbaycan hərflərini poza bilər.

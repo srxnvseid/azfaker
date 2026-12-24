@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { homedir } from 'node:os'
 import { dirname, resolve } from 'node:path'
-import { createFaker, data } from '../src/index.js'
+import { createFaker, data, defaultPassword } from '../src/index.js'
 import { FilesExist, findTopics, formats, saveTopic } from './save.js'
 
 const MAX_SIZE = 20000
@@ -22,14 +22,15 @@ function listFolders(text) {
   return { path, parent: parent === path ? null : parent, folders: [...drives, ...folders] }
 }
 
-function readOptions({ topic, size, format, seed, city, out, force, excel, create, dialect }) {
+function readOptions({ topic, size, format, seed, city, password, out, force, excel, create, dialect }) {
   const [name] = findTopics([String(topic)])
   if (!Number.isInteger(size) || size < 1 || size > MAX_SIZE) throw new Error(`The size must be a whole number from 1 to ${MAX_SIZE}. For more, use the command line`)
-  return [name, { size, format, seed: seed === '' || seed === undefined ? undefined : String(seed), place: city ? { city: String(city) } : {}, out, force: force === true, excel: excel === true, create: create === true, dialect }]
+  if (password !== undefined && (typeof password !== 'string' || !password || password.length > 200)) throw new Error('The password must have 1 to 200 characters')
+  return [name, { size, format, seed: seed === '' || seed === undefined ? undefined : String(seed), place: { ...(city && { city: String(city) }), ...(password && { password }) }, out, force: force === true, excel: excel === true, create: create === true, dialect }]
 }
 
 const actions = {
-  info: () => ({ topics: data.topics, sectors: data.sectors, cities: data.cities.map(({ name }) => name), formats, maxSize: MAX_SIZE, folder: resolve('azfaker-data'), start: process.cwd() }),
+  info: () => ({ topics: data.topics, sectors: data.sectors, cities: data.cities.map(({ name }) => name), formats, maxSize: MAX_SIZE, password: defaultPassword, folder: resolve('azfaker-data'), start: process.cwd() }),
   folders: ({ path }) => listFolders(path),
   preview(body) {
     const [name, { seed, place }] = readOptions({ ...body, size: 5 })

@@ -77,7 +77,7 @@ export interface Faker extends Types {
   many<K extends keyof Types>(type: K, count: number, options?: Parameters<Types[K]>[0]): Listed<Result<K>>[]
   /** Values are paths such as "person.fullName", or functions. Paths with the same start use the same record. */
   custom(shape: Record<string, string | number | boolean | null | ((faker: Faker) => unknown)>): Row
-  scene(name: SceneName, options?: Place & { size?: number }): Record<string, Row[]>
+  scene(name: SceneName, options?: Place & { size?: number; /** For every row of the accounts table. Default: Test1234! */ password?: string }): Record<string, Row[]>
   types: (keyof Types)[]
   scenes: SceneName[]
   topics: Topic[]
@@ -104,6 +104,8 @@ export default faker
 
 export interface CsvOptions { separator?: string; /** Lets Excel read ə, ş, ı correctly */ bom?: boolean }
 export interface SqlOptions { table?: string; dialect?: 'postgres' | 'mysql' | 'sqlite'; create?: boolean; /** Goes in front of every table name */ prefix?: string }
+/** The password of every test account: Test1234! */
+export const defaultPassword: string
 export function toCSV(records: object | object[], options?: CsvOptions): string
 export function toSQL(data: object[] | Record<string, object[]>, options?: SqlOptions): string
 export function toJSONL(records: object[]): string

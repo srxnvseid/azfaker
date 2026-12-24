@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { createFaker, data, flatten } from '../src/index.js'
+import { createFaker, data, defaultPassword, flatten } from '../src/index.js'
 import { FilesExist, checkFormat, chunksFor, findTopics, saveTopic, writeChunks } from './save.js'
 
 const help = `azfaker: fake Azerbaijani data for testing
@@ -24,6 +24,7 @@ const help = `azfaker: fake Azerbaijani data for testing
       --fields <a,b.c>     keep only these fields of a type
   -s, --seed <text>        the same seed always gives the same data
   -o, --out <path>         where to save (make: default azfaker-data)
+      --password <text>    the password of every test login (default Test1234!)
       --force              replace files that already exist
       --create             sql: add CREATE TABLE
       --dialect <name>     sql: postgres, mysql or sqlite (default postgres)
@@ -47,7 +48,7 @@ async function run() {
     allowPositionals: true,
     options: {
       count: { type: 'string', short: 'n', default: '10' }, size: { type: 'string', default: '20' }, format: { type: 'string', short: 'f', default: 'json' },
-      fields: { type: 'string' }, set: { type: 'string', multiple: true, default: [] }, seed: { type: 'string', short: 's' }, out: { type: 'string', short: 'o' },
+      fields: { type: 'string' }, set: { type: 'string', multiple: true, default: [] }, seed: { type: 'string', short: 's' }, out: { type: 'string', short: 'o' }, password: { type: 'string' },
       force: { type: 'boolean' }, create: { type: 'boolean' }, dialect: { type: 'string' }, table: { type: 'string' }, excel: { type: 'boolean' },
       port: { type: 'string', default: '4321' }, 'realistic-phones': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
     },
@@ -71,6 +72,8 @@ async function run() {
     return [pair.slice(0, split), value(pair.slice(split + 1))]
   }))
 
+  if (flags.password !== undefined) options.password = flags.password
+
   if (command === 'make') {
     const out = resolve(flags.out ?? 'azfaker-data')
     let rows = 0
@@ -80,7 +83,8 @@ async function run() {
       rows += count
       console.log(`${topic.padEnd(14)}${String(count).padStart(9)} rows  ${files.length} file${files.length > 1 ? 's' : ''}`)
     }
-    return console.log(`\n${rows} rows saved in ${out}`)
+    console.log(`\n${rows} rows saved in ${out}`)
+    return console.log(`Test logins are in "accounts". Password of all of them: ${flags.password ?? defaultPassword}`)
   }
 
   const az = createFaker({ seed, realisticPhones })
